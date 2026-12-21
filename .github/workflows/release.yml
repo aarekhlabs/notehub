@@ -106,17 +106,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:bundles
-      - name: Build installer
+      - name: Build installer and portable zip
         env:
           WIN_CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
           WIN_CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
           [ -n "$WIN_CSC_LINK" ] || echo "::warning::No WINDOWS_CERTIFICATE secret: the installer is not code-signed, so SmartScreen will warn."
-          npx electron-builder --win nsis --x64 --publish never
+          npx electron-builder --win nsis zip --x64 --publish never
       - uses: actions/upload-artifact@v7
         with:
           name: installer-windows
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/*.zip
           if-no-files-found: error
       - name: Build Microsoft Store package
         id: store

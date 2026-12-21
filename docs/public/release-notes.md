@@ -35,7 +35,7 @@ Settings > Storage > Backup copies your data into a dated folder. Restore replac
 
 ## Installers
 
-Windows (x64, `.exe`) and macOS (Intel and Apple silicon, `.dmg`). Linux is not built yet. The macOS app is signed with an Apple Developer ID. The Windows installer is not code-signed yet, so SmartScreen shows "Windows protected your PC" the first time (More info > Run anyway). There is no automatic update: download each new version from the releases page.
+Windows (x64: an `.exe` installer, or a portable `.zip` that runs without installing; both also run on Windows on ARM through its built-in x64 emulation) and macOS (Intel and Apple silicon, `.dmg`). Linux is not built yet. The macOS app is signed with an Apple Developer ID and notarized by Apple. The Windows app is not code-signed yet, so SmartScreen shows "Windows protected your PC" the first time (More info > Run anyway). There is no automatic update: download each new version from the releases page.
 
 ## Beta: as is, best-effort support
 
