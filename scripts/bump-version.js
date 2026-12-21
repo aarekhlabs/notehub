@@ -1,9 +1,10 @@
 // Raises the version. The version is major.minor.build. The build number goes up by one every time, so every version,
 // installer file name and Microsoft Store package (major.minor.build.0) is higher than the one before. With "minor" the
 // minor number also goes up by one.
-// The Version workflow (.github/workflows/version.yml) runs `node scripts/bump-version.js minor --since <commit>` after
-// every merge to main. --since skips the minor step when the merge itself changed major or minor by hand, so a pull
-// request that sets 1.0 is released as 1.0.<build>, not 1.1.<build>.
+// The Version workflow (.github/workflows/version.yml) runs `node scripts/bump-version.js build` after every merge to
+// main. The Release workflow runs `node scripts/bump-version.js minor --since <last release tag>` when it creates a
+// release. --since skips the minor step when major or minor was changed by hand since then, so a pull request that sets
+// 1.0 is released as 1.0.<build>, not 1.1.<build>.
 // It writes version, buildNumber, build.buildVersion (the macOS bundle version) and package-lock.json's own version.
 const fs = require('fs');
 const path = require('path');

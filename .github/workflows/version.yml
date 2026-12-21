@@ -1,5 +1,5 @@
-# Raises the version after every merge (or push) to main: the minor number and the build number each go up by one, for
-# example 0.1.126 to 0.2.127. If the merge changed major or minor by hand, only the build number goes up.
+# Raises the build number after every merge (or push) to main, for example 0.2.127 to 0.2.128. The minor number goes up
+# only when a release is created (release.yml); major and minor can also be set by hand in a pull request.
 # The new version is committed as "Version <version> [skip ci]"; [skip ci] stops that commit from starting any workflow.
 # Add [skip version] to a commit message on main to leave the version as it is.
 #
@@ -34,14 +34,8 @@ jobs:
         with:
           node-version: 26
       - name: Raise the version
-        env:
-          BEFORE: ${{ github.event.before }}
         run: |
-          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            node scripts/bump-version.js minor --since "$BEFORE"
-          else
-            node scripts/bump-version.js minor
-          fi
+          node scripts/bump-version.js build
           version=$(node -p "require('./package.json').version")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

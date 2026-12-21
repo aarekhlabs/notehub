@@ -157,6 +157,12 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -168,7 +174,7 @@
     "appx": {
       "identityName": "SET-FROM-PARTNER-CENTER",
       "publisher": "CN=SET-FROM-PARTNER-CENTER",
-      "publisherDisplayName": "AarekhLabs",
+      "publisherDisplayName": "SET-FROM-PARTNER-CENTER",
       "displayName": "Note Hub Desktop",
       "applicationId": "NoteHub",
       "backgroundColor": "transparent",
