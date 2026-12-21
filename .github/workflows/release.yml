@@ -100,14 +100,18 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
+          # Below 1.0 the file names say beta: NoteHub-0.3.129-beta-win-x64.exe.
+          name=()
+          [ "${VERSION%%.*}" = 0 ] && name=('-c.artifactName=NoteHub-${version}-beta-${os}-${arch}.${ext}')
           if [ -n "$CSC_LINK" ]; then
             [ -n "$APPLE_ID" ] || echo "::warning::No Apple ID secrets: the app is signed but not notarized, so macOS will warn on first open."
-            npx electron-builder --mac --publish never
+            npx electron-builder --mac --publish never "${name[@]}"
           else
             echo "::warning::No MAC_CERTIFICATE secret: the app is unsigned, and macOS will refuse to open it without a workaround."
             unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
-            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --publish never -c.mac.identity=null
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --publish never -c.mac.identity=null "${name[@]}"
           fi
       - uses: actions/upload-artifact@v7
         with:
@@ -136,9 +140,13 @@ jobs:
         env:
           WIN_CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
           WIN_CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
+          # Below 1.0 the file names say beta: NoteHub-0.3.129-beta-win-x64.exe.
+          name=()
+          [ "${VERSION%%.*}" = 0 ] && name=('-c.artifactName=NoteHub-${version}-beta-${os}-${arch}.${ext}')
           [ -n "$WIN_CSC_LINK" ] || echo "::warning::No WINDOWS_CERTIFICATE secret: the installer is not code-signed, so SmartScreen will warn."
-          npx electron-builder --win nsis zip --x64 --publish never
+          npx electron-builder --win nsis zip --x64 --publish never "${name[@]}"
       - uses: actions/upload-artifact@v7
         with:
           name: installer-windows
