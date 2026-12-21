@@ -1,0 +1,71 @@
+name: Feature request
+description: Suggest something new, or a change to how something works.
+title: "[Idea] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Please search the existing issues first; if someone already asked, add a 👍 there instead. We read every request, but can't promise when, or whether, it will be built.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The task or situation, in your own words. This matters more than a specific solution.
+      placeholder: "I keep meeting notes for each client and want to ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: Your current workaround, if any, and what makes it hard.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you picture it working. Sketches and screenshots are welcome.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the app
+      multiple: true
+      options:
+        - Notes and the editor
+        - Tasks
+        - Lists and folders
+        - Dashboard, Board or Weekly review
+        - Calendar
+        - Gantt chart and project management
+        - Wiki
+        - Tables, forms and charts
+        - Whiteboards
+        - Diagrams
+        - Documents (links and files)
+        - Search
+        - Vault
+        - AI assistant
+        - MCP server
+        - Workspaces and templates
+        - Backup and restore
+        - Settings, themes and appearance
+        - Languages
+        - Installing and updating
+        - Something new
+    validations:
+      required: true
+
+  - type: dropdown
+    id: importance
+    attributes:
+      label: How much would it help you?
+      options:
+        - Nice to have
+        - It would save me real time
+        - I can't use Note Hub for my work without it

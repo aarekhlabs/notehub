@@ -1,0 +1,157 @@
+name: Bug report
+description: Something in Note Hub Desktop doesn't work as it should.
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Note Hub Desktop is a beta with best-effort support: we read every report, but can't promise a response time.
+
+        **Before you send it:** this page is public. Don't paste private notes, file paths with your name in them, API keys or personal details. If a screenshot shows private content, crop or blur it first.
+
+  - type: input
+    id: version
+    attributes:
+      label: Note Hub version
+      description: Shown next to the logo at the top of the sidebar, and in Settings > About.
+      placeholder: "0.3.130"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows on ARM
+        - macOS on Apple silicon (M1 or later)
+        - macOS on Intel
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: Operating system version
+      description: "Windows: Settings > System > About. Mac: Apple menu > About This Mac."
+      placeholder: "Windows 11 24H2, or macOS 15.2"
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Windows installer (.exe)
+        - Windows portable (.zip)
+        - Mac disk image (.dmg)
+        - Microsoft Store
+        - Built from source
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the app
+      multiple: true
+      options:
+        - Installing, starting or updating
+        - Notes and the editor
+        - Tasks
+        - Lists and folders
+        - Dashboard, Board or Weekly review
+        - Calendar
+        - Gantt chart and project management
+        - Wiki
+        - Tables, forms and charts
+        - Whiteboards
+        - Diagrams (Mermaid, PlantUML, /diagram)
+        - Documents (links and files)
+        - Search
+        - Vault
+        - AI assistant
+        - MCP server
+        - Workspaces and templates
+        - Backup and restore
+        - Settings, themes and appearance
+        - Languages
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw. Copy any error message exactly as shown.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps that shows the problem, starting from opening the app.
+      placeholder: |
+        1. Open a note
+        2. Type /table and press Enter
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data
+    attributes:
+      label: Was any data lost or changed?
+      description: If yes, keep a copy of your data folder before trying again (Settings > Storage > Backup), and don't restore over it yet.
+      options:
+        - "No"
+        - Yes, something was lost or damaged
+        - Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Your setup
+      description: Tick what applies. These often explain unusual problems.
+      options:
+        - label: My data folder is inside a synced folder (OneDrive, iCloud Drive, Dropbox, Google Drive and so on)
+        - label: '"Watch files" is on (Settings)'
+        - label: I edit the files with another app while Note Hub is open
+        - label: The problem started after updating to this version
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Drag images or a short video here. Check them for private content first.
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: For example the size of the workspace, the language in use, or a workaround you found.
