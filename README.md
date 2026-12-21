@@ -52,9 +52,9 @@ Every merge to `main` raises the build number, each release raises the minor ver
 
 ## Feedback and support
 
-Report a problem or ask for a feature as a [GitHub issue](https://github.com/aarekhlabs/notehub/issues), with your version (shown in the sidebar) and the steps that cause it. You can also email notehub.support@aarekhlabs.com. Support is best effort.
+Report a problem or ask for a feature as a [GitHub issue](https://github.com/aarekhlabs/notehub/issues/new/choose): choose **Bug report** or **Feature request**, and the form asks for what we need, such as your version (shown in the sidebar), system and the steps that cause it. Issues are public, so leave out private notes and personal details. For anything private, or a security problem, email notehub.support@aarekhlabs.com. Support is best effort.
 
-Anyone can fork the repository under the MIT licence. Pull requests are open to invited collaborators only; to propose a change, open an issue first.
+Anyone can fork the repository under the MIT licence. Pull requests are open to invited collaborators only; to propose a change, open an issue first. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to help, including translations, and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
