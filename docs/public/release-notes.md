@@ -37,7 +37,7 @@ Settings > Storage > Backup copies your data into a dated folder. Restore replac
 
 ## Installers
 
-Windows (x64: an `.exe` installer, or a portable `.zip` that runs without installing; both also run on Windows on ARM through its built-in x64 emulation) and macOS (Intel and Apple silicon, `.dmg`). Linux is not built yet. The macOS app is signed with an Apple Developer ID and notarized by Apple. The Windows app is not code-signed yet, so SmartScreen shows "Windows protected your PC" the first time (More info > Run anyway). There is no automatic update: download each new version from the releases page.
+Windows (x64: an `.exe` installer, or a portable `.zip` that runs without installing; both also run on Windows on ARM through its built-in x64 emulation) and macOS (Intel and Apple silicon, `.dmg`). Linux is not built yet. The macOS app is signed with an Apple Developer ID and notarized by Apple. The Windows app is not code-signed yet, so SmartScreen shows "Windows protected your PC" the first time (More info > Run anyway). These downloads don't update themselves: download each new version from the releases page. On Windows you can instead install Note Hub Desktop from the [Microsoft Store](https://apps.microsoft.com/detail/9PG67LGJKTGX), which installs without the SmartScreen warning and keeps it up to date.
 
 ## Beta: as is, best-effort support
 
