@@ -58,7 +58,7 @@ GitHub Actions builds the installers that are published:
 
 Only a repository admin can create a release: the workflow refuses a draft release for anyone else, and the "Protect release tags" rule lets only admins create, move or delete `v*` tags.
 
-Signing comes from repository secrets; without them the installers are unsigned and the run shows a warning. macOS: `MAC_CERTIFICATE` (the Developer ID Application certificate as a base64 `.p12`) and `MAC_CERTIFICATE_PASSWORD`; for notarization also `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. Windows: `WINDOWS_CERTIFICATE` (a base64 `.pfx`) and `WINDOWS_CERTIFICATE_PASSWORD`. When the repository variables `STORE_IDENTITY_NAME` and `STORE_PUBLISHER` hold the Partner Center identity, the run also builds the Microsoft Store MSIX as a workflow artifact named `store-package`, for upload to Partner Center.
+Signing comes from repository secrets; without them the installers are unsigned and the run shows a warning. macOS: `MAC_CERTIFICATE` (the Developer ID Application certificate as a base64 `.p12`) and `MAC_CERTIFICATE_PASSWORD`; for notarization also `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. Windows: `WINDOWS_CERTIFICATE` (a base64 `.pfx`) and `WINDOWS_CERTIFICATE_PASSWORD`. Every run also builds the Microsoft Store MSIX, with the identity in `build.appx`, as a workflow artifact named `store-package`, for upload to Partner Center.
 
 To build installers without making a release, run the workflow without the tick; the installers are kept as workflow artifacts.
 

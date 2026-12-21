@@ -166,8 +166,8 @@
       "perMachine": false
     },
     "appx": {
-      "identityName": "SET-FROM-PARTNER-CENTER",
-      "publisher": "CN=SET-FROM-PARTNER-CENTER",
+      "identityName": "mrityunjaya-kumar.NoteHubDesktop",
+      "publisher": "CN=8F9E69B7-3E83-47C0-B8A3-10F5A23A1547",
       "publisherDisplayName": "AarekhLabs",
       "displayName": "Note Hub Desktop",
       "applicationId": "NoteHub",
