@@ -1,7 +1,10 @@
-# Builds the installers for the version on main when you start it (Actions > Release > Run workflow). With "Create a
-# draft release" ticked, it also creates a draft GitHub release v<version> with the installers, which you check and then
-# publish by hand; publishing creates the tag. Versions below 1.0 are marked as pre-releases. Without the tick, the
-# installers are kept as workflow artifacts only. The version itself goes up on every merge (version.yml).
+# Builds the installers when you start it (Actions > Release > Run workflow). With "Create a draft release" ticked, it
+# first raises the minor version on main (0.2.128 to 0.3.129; kept as it is when major or minor was changed by hand since
+# the last release), commits it as "Version <version> [skip ci]" with the deploy key in VERSION_PUSH_KEY, builds that
+# commit, and creates a draft GitHub release v<version> with the installers, which you check and then publish by hand;
+# publishing creates the tag. Versions below 1.0 are marked as pre-releases. Without the tick, it builds the branch as it
+# is, changes no version, and keeps the installers as workflow artifacts only. Merges raise only the build number
+# (version.yml).
 #
 # Signing is turned on by repository secrets (Settings > Secrets and variables > Actions). Without them the
 # installers are built unsigned and the run shows a warning.
@@ -34,28 +37,47 @@ jobs:
     timeout-minutes: 20
     outputs:
       version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.version.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ inputs.release && secrets.VERSION_PUSH_KEY || '' }}
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
+      - name: Allowed to release
+        if: inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Releases are made from main."; exit 1; fi
+          role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+          if [ "$role" != admin ]; then echo "::error::Only a repository admin can create a release ($GITHUB_ACTOR has $role)."; exit 1; fi
+      - run: npm ci
+      - run: npm test
       - id: version
-        name: Version not released yet
+        name: Version
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE: ${{ inputs.release }}
         run: |
-          version=$(node -p "require('./package.json').version")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$RELEASE" = true ]; then
-            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Releases are made from main."; exit 1; fi
-            role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
-            if [ "$role" != admin ]; then echo "::error::Only a repository admin can create a release ($GITHUB_ACTOR has $role)."; exit 1; fi
-            if gh release view "v$version" >/dev/null 2>&1; then echo "::error::A release v$version already exists. Merge a change to raise the version."; exit 1; fi
+            last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+            if [ -n "$last" ]; then node scripts/bump-version.js minor --since "$last"; else node scripts/bump-version.js minor; fi
+            version=$(node -p "require('./package.json').version")
+            if gh release view "v$version" >/dev/null 2>&1; then echo "::error::A release v$version already exists."; exit 1; fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -am "Version $version [skip ci]"
+            git push origin HEAD:main
+          else
+            version=$(node -p "require('./package.json').version")
           fi
-      - run: npm ci
-      - run: npm test
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "### Version $version" >> "$GITHUB_STEP_SUMMARY"
 
   mac:
     needs: check
@@ -63,6 +85,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -100,6 +124,8 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -151,6 +177,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
       - uses: actions/download-artifact@v8
         with:
           pattern: installer-*
@@ -162,10 +190,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.check.outputs.version }}
+          SHA: ${{ needs.check.outputs.sha }}
         run: |
           IFS=. read -r major _ <<< "$VERSION"
           notes=docs/public/release-notes.md
           prerelease=""
           [ "$major" = 0 ] && prerelease="--prerelease"
-          gh release create "v$VERSION" out/* --draft $prerelease --target "$GITHUB_SHA" \
+          gh release create "v$VERSION" out/* --draft $prerelease --target "$SHA" \
             --title "Note Hub Desktop $VERSION" --notes-file "$notes"
