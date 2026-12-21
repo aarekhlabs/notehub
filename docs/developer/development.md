@@ -46,7 +46,20 @@ Turndown and its GFM plugin are retired: they are absent from dependencies and v
 
 `npm run dist:store` writes `dist/NoteHub-<version>-x64.msix`, which you upload in Partner Center under Packages. The Store signs it, so it needs no certificate. The `build.appx` section of `package.json` must match the product's Partner Center page Product management > Product identity: `identityName` is Package/Identity/Name, `publisher` is Package/Identity/Publisher (`CN=...`) and `publisherDisplayName` is Package/Properties/PublisherDisplayName; `displayName` must be a name reserved for the product. The package version is `major.minor.build.0`, so each new build can be submitted. The tile images in `build/appx/` are made from `build/icon.png`; make them again if the icon changes. An unsigned MSIX cannot be installed by double-clicking. To try one locally, turn on Developer Mode in Windows Settings, extract the package to a folder and run `Add-AppxPackage -Register <folder>\AppxManifest.xml` in PowerShell.
 
-Uses `electron-builder` with the `build` section of `package.json` and the icon in `build/icon.png`. Installers are written to `dist/`. They are not code-signed. Build each platform on its own system, or push a `v*` tag and let `.github/workflows/ci.yml` build both. Before tagging, work through the [desktop test checklist](desktop-test-checklist.md).
+Uses `electron-builder` with the `build` section of `package.json` and the icon in `build/icon.png`. Installers are written to `dist/`. A local build is signed only if a signing certificate is installed on that machine. `npm run build:bundles` rebuilds the editor and library bundles in `src/renderer/build/`; `npm start`, `npm run pack` and every `npm run dist` command run it first.
+
+### Releases
+
+GitHub Actions builds the installers that are published:
+
+1. Work through the [desktop test checklist](desktop-test-checklist.md).
+2. On an up-to-date `main` with nothing uncommitted, run `npm run release`. It raises the build number, commits "Release <version>" and tags it `v<version>`. It pushes nothing.
+3. Run the push command it prints (`git push origin main v<version>`). The tag starts `.github/workflows/release.yml`: it checks that the tag matches `package.json`, runs the unit tests, builds the macOS disk images (Intel and Apple silicon) and the Windows installer, and creates a draft release with the installers, `SHA256SUMS.txt` and `docs/public/release-notes-<major>.<minor>.0.md` as its text. Versions below 1.0 are marked as pre-releases.
+4. Download the installers from the draft, try them, then publish the release on GitHub.
+
+Signing comes from repository secrets; without them the installers are unsigned and the run shows a warning. macOS: `MAC_CERTIFICATE` (the Developer ID Application certificate as a base64 `.p12`) and `MAC_CERTIFICATE_PASSWORD`; for notarization also `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. Windows: `WINDOWS_CERTIFICATE` (a base64 `.pfx`) and `WINDOWS_CERTIFICATE_PASSWORD`. When the repository variables `STORE_IDENTITY_NAME` and `STORE_PUBLISHER` hold the Partner Center identity, the run also builds the Microsoft Store MSIX as a workflow artifact named `store-package`, for upload to Partner Center.
+
+To build installers without making a release, run the workflow by hand (Actions > Release > Run workflow); the installers are kept as workflow artifacts. macOS minutes count ten times against a private repository's Actions allowance, so a release run costs far more than a CI run.
 
 ## Screenshots in the user guide
 

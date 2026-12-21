@@ -46,6 +46,8 @@ npm run dist:store # Microsoft Store package (on Windows)
 npm run dist:mac   # macOS disk images (on a Mac)
 ```
 
+Published installers are built by GitHub Actions from a version tag made with `npm run release`; see [Releases](docs/developer/development.md#releases).
+
 [Development](docs/developer/development.md) covers the details, including the browser preview with sample data and how to recapture the user guide's screenshots. Rules for changing each area of the code are in [`.claude/skills/`](.claude/skills), indexed in [CLAUDE.md](CLAUDE.md); they apply to people and AI assistants alike.
 
 ## Feedback and support

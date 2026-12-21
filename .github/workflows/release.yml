@@ -1,0 +1,155 @@
+# Builds the installers when a version tag is pushed (v0.1.127, made by `npm run release`) and puts them in a
+# draft GitHub release, which you check and then publish by hand. Versions below 1.0 are marked as pre-releases.
+#
+# Signing is turned on by repository secrets (Settings > Secrets and variables > Actions). Without them the
+# installers are built unsigned and the run shows a warning.
+#   macOS:   MAC_CERTIFICATE (Developer ID Application .p12, base64), MAC_CERTIFICATE_PASSWORD,
+#            and for notarization APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+#   Windows: WINDOWS_CERTIFICATE (.pfx, base64), WINDOWS_CERTIFICATE_PASSWORD
+# The Microsoft Store package is built only when the repository variables STORE_IDENTITY_NAME and STORE_PUBLISHER
+# (from Partner Center) are set. It is kept as a workflow artifact for upload to Partner Center, not added to the release.
+#
+# Run it by hand (Actions > Release > Run workflow) to build the installers as workflow artifacts without a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - id: version
+        name: Tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version. Make tags with npm run release."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm test
+
+  mac:
+    needs: check
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build:bundles
+      - name: Build disk images
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$CSC_LINK" ]; then
+            [ -n "$APPLE_ID" ] || echo "::warning::No Apple ID secrets: the app is signed but not notarized, so macOS will warn on first open."
+            npx electron-builder --mac --publish never
+          else
+            echo "::warning::No MAC_CERTIFICATE secret: the app is unsigned, and macOS will refuse to open it without a workaround."
+            unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --publish never -c.mac.identity=null
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-mac
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  windows:
+    needs: check
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build:bundles
+      - name: Build installer
+        env:
+          WIN_CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          [ -n "$WIN_CSC_LINK" ] || echo "::warning::No WINDOWS_CERTIFICATE secret: the installer is not code-signed, so SmartScreen will warn."
+          npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-windows
+          path: dist/*.exe
+          if-no-files-found: error
+      - name: Build Microsoft Store package
+        if: vars.STORE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != ''
+        env:
+          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+        run: npx electron-builder --win appx --x64 --publish never "-c.appx.identityName=$STORE_IDENTITY_NAME" "-c.appx.publisher=$STORE_PUBLISHER"
+      - if: vars.STORE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-package
+          path: dist/*.msix
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, mac, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: installer-*
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          IFS=. read -r major minor _ <<< "$VERSION"
+          notes="docs/public/release-notes-$major.$minor.0.md"
+          if [ ! -f "$notes" ]; then
+            echo "::warning::No $notes: the release has placeholder notes."
+            notes="$RUNNER_TEMP/notes.md"
+            echo "Note Hub Desktop $VERSION." > "$notes"
+          fi
+          prerelease=""
+          [ "$major" = 0 ] && prerelease="--prerelease"
+          gh release create "$GITHUB_REF_NAME" out/* --draft $prerelease --verify-tag \
+            --title "Note Hub Desktop $VERSION" --notes-file "$notes"
