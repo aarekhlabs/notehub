@@ -1,8 +1,8 @@
 {
   "name": "notehub",
   "productName": "Note Hub",
-  "version": "0.3.130",
-  "buildNumber": 130,
+  "version": "0.3.131",
+  "buildNumber": 131,
   "description": "Local-first app to organize notes, tasks, links, documents and messages in one place.",
   "engines": {
     "node": ">=26.0.0"
@@ -115,7 +115,7 @@
   "build": {
     "appId": "com.aarekhlabs.notehub",
     "productName": "Note Hub",
-    "buildVersion": "130",
+    "buildVersion": "131",
     "copyright": "Copyright (c) 2026 AarekhLabs",
     "directories": {
       "buildResources": "build",
