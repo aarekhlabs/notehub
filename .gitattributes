@@ -1,0 +1,19 @@
+# Text files are stored and checked out with LF line endings on every system,
+# so a build on Windows does not show unchanged files as modified.
+* text=auto eol=lf
+
+# Binary files: never convert or diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.xlsx binary
+*.docx binary
+*.zip binary

@@ -1,0 +1,110 @@
+# Development
+
+## Requirements
+
+- Node.js 26 LTS for development and builds. Electron 45.2.1 embeds Node 24.22.1 in the packaged app; Electron controls its Node runtime, and end users do not need a separate Node installation.
+- A C/C++ toolchain for `better-sqlite3` (prebuilt binaries are used when available)
+  - Windows: Visual Studio Build Tools
+  - macOS: Xcode command line tools
+  - Linux (development only, no installer yet): `build-essential`, `python3`
+
+## Run
+
+```bash
+cd notehub
+npm install
+npm run vendor   # copies the browser builds of the libraries into src/renderer/vendor
+npm start        # builds local editor, calendar, table, diagram, spreadsheet and positioning bundles, then starts the app
+```
+
+`npm install` runs `electron-rebuild` for `better-sqlite3` (see `postinstall`). If you see a `NODE_MODULE_VERSION` error, run `npx electron-rebuild -f -w better-sqlite3`.
+
+The Visual editor (TipTap and ProseMirror) and Markdown source editor (CodeMirror 6) are bundled by `scripts/build-editor.js` and `scripts/build-codemirror.js` into `src/renderer/build/`. FullCalendar Standard and Tabulator are bundled locally by `scripts/build-fullcalendar.js` and `scripts/build-tabulator.js`. Floating UI, ExcelJS and the diagram engines have separate builds; the diagram engines are loaded only when needed. `npm start`, `npm run pack` and every `npm run dist` command build these assets first. Run `npm run build:editor`, `npm run build:codemirror`, `npm run build:fullcalendar`, `npm run build:tabulator`, `npm run build:floating`, `npm run build:xlsx` or `npm run build:diagrams` by hand when changing the corresponding dependencies or source, then reload the window (or open `src/renderer/index.html` in a browser for the preview with mock data).
+
+## Test
+
+```bash
+npm test
+```
+
+Runs `node --test` on `test/`. Tests cover the pure shared code (markdown, wiki links, search queries, tables, charts, formulas, navigation and more) and the file-based services that need no database (backup and restore, diagram files, libraries, attachments). Tests that create symlinks are skipped, with the reason shown, on a computer that cannot create them (Windows without Developer Mode); CI runs them. Repositories and services take plain dependencies and can be tested the same way once `better-sqlite3` is built for Node rather than Electron.
+
+## Package
+
+```bash
+npm run dist:win   # on Windows: NSIS installer (x64)
+npm run dist:store # on Windows: MSIX package for the Microsoft Store (x64)
+npm run dist:mac   # on a Mac: dmg for Intel and Apple silicon
+npm run pack       # unpacked app for a quick check
+```
+
+For local macOS updates, use `npm run pack -- --mac --arm64` on Apple silicon (or `--x64` on Intel), install the resulting `dist/mac-arm64/Note Hub.app` (or `dist/mac/Note Hub.app`), and verify its build number in Settings > About. This builds the app without a DMG or download archive. Quit the installed app before replacing it; its data is stored separately from the app bundle. Old DMGs, blockmaps and obsolete app output folders can be deleted after the new installation is verified.
+
+Turndown and its GFM plugin are retired: they are absent from dependencies and vendor-copy steps, and their protected historical browser files are explicitly excluded from packaged apps. Other vendored libraries have runtime consumers, including lazy-loaded diagrams, whiteboards, syntax coloring and file previews.
+
+### Microsoft Store package
+
+`npm run dist:store` writes `dist/NoteHub-<version>-x64.msix`, which you upload in Partner Center under Packages. The Store signs it, so it needs no certificate. The `build.appx` section of `package.json` must match the product's Partner Center page Product management > Product identity: `identityName` is Package/Identity/Name, `publisher` is Package/Identity/Publisher (`CN=...`) and `publisherDisplayName` is Package/Properties/PublisherDisplayName; `displayName` must be a name reserved for the product. The package version is `major.minor.build.0`, so each new build can be submitted. The tile images in `build/appx/` are made from `build/icon.png`; make them again if the icon changes. An unsigned MSIX cannot be installed by double-clicking. To try one locally, turn on Developer Mode in Windows Settings, extract the package to a folder and run `Add-AppxPackage -Register <folder>\AppxManifest.xml` in PowerShell.
+
+Uses `electron-builder` with the `build` section of `package.json` and the icon in `build/icon.png`. Installers are written to `dist/`. They are not code-signed. Build each platform on its own system, or push a `v*` tag and let `.github/workflows/ci.yml` build both. Before tagging, work through the [desktop test checklist](desktop-test-checklist.md).
+
+## Screenshots in the user guide
+
+The images in `docs/public/images/` come from `node scripts/capture-doc-screenshots.js` (close Note Hub first; on Windows run it from a path that starts with an uppercase `C:\`). It creates a throwaway data folder (`C:\NoteHub sample` on Windows, `/tmp/notehub-sample` elsewhere, so no user name appears in a path), builds the Product launch template workspace, adds a few tasks, links, a shortcut and a wiki, and captures each view at 1280 x 820. Pass names, such as `board-view search`, to capture only those. Recapture after any visible change.
+
+## Preview the interface without Electron
+
+Open `src/renderer/index.html` in a browser. The renderer detects that the preload bridge is missing and uses `core/mock.js` with sample data stored in `localStorage` (key `nh-mock-v11`).
+
+## Adding a feature
+
+Example: add a `starred` flag to items.
+
+1. **Schema.** Append a migration string in `db/migrations.js`: `ALTER TABLE items ADD COLUMN starred INTEGER NOT NULL DEFAULT 0;`. Never edit earlier migrations.
+2. **Repo.** Add the column to `MAP` in `repos/items.js`, and to `list()` filters if needed.
+3. **Channel (only if new behaviour).** Add the name to `shared/channels.js`, a handler in `ipc.js`, and an entry in `renderer/js/core/mock.js`. Startup fails loudly if a channel has no handler.
+4. **UI.** Add a control in `components/itemDetail.js` using `change({ starred: true })`, and show it in `components/itemList.js`.
+5. **Text.** Write every visible text as `NH.tr('English text')` (window) or `tr(...)` (main and shared), with named placeholders, then run `npm run i18n` to refresh the catalog. `npm test` fails on unwrapped text. See the `notehub-copy-and-i18n` skill.
+6. **Docs.** Update `docs/developer/data-model.md`.
+
+## Conventions
+
+- Plain JavaScript, no transpiler. Main process uses CommonJS. Renderer files are classic scripts that register on the global `NH` object.
+- Renderer DOM is built with `NH.dom.h(tag, attrs, ...children)`. Do not build HTML strings from user content. The only `innerHTML` uses are the markdown renderer (which escapes first) and search snippets (escaped, then marked).
+- Dates are stored as `YYYY-MM-DD` for due and event dates, ISO 8601 for timestamps.
+- Styling follows the BrightAccess design system. `styles/brightaccess.css` is a copy of its tokens (warm neutrals, ink brand and action colors, gold focus ring, status colors, Geist type). `styles/tokens.css` maps the app's variable names onto those tokens, the `dark` class on `<html>` is dark mode, and `data-theme` on `<html>` names the theme (light, dark, solarized; `styles/themes.css` holds Solarized). Status colors are used only for state, buttons are ink, and the interface typeface is Geist.
+- UI text is sentence case, with uppercase reserved for short eyebrow labels.
+
+## Project skills (rules for people and AI assistants)
+
+The design and coding rules for each area are written down in `notehub/.claude/skills/notehub-*/SKILL.md`: conventions, design system, icons, item types, views and pages, panels and sections, tree views, settings, wiki, tables, editor, editor embeds, data and IPC, guided tips, and copy and translation. `notehub/CLAUDE.md` says which one to read for which task. Read the matching skill before changing an area, and update it in the same change when a convention changes.
+
+## Known limits
+
+- Item files are written after changes with a short delay. To edit them from outside while the app is open, turn on Settings > Storage > **Watch files** (off by default). Otherwise edit them with the app closed, then start it and use Rebuild index from files.
+- Whiteboards use Excalidraw 0.18.1. Its production ESM package is bundled locally with esbuild; `npm run build:excalidraw` writes the browser bundle, stylesheet and font assets under `src/renderer/build/`. Start, pack and dist run this build automatically. Drawings remain portable with other Excalidraw versions. After changing the whiteboard item type the database must be recreated once (delete `notehub.db` and its `-wal` and `-shm` files in the workspace folder), since there is no migration for it.
+
+- Markdown footnotes are not supported (their links point inside the page).
+- Update markdown-it, Mermaid or Chart.js by changing the version in `package.json`, running `npm install` and then `npm run vendor` (the browser copies in `src/renderer/vendor` are only refreshed by that command), then `npm run licenses`. Update TipTap, ProseMirror or prosemirror-markdown with `npm install` and `npm run build:editor`, then run `npm test` (`test/rich.test.js` checks the Markdown round trip). Commit `package-lock.json`: it records the exact versions installed.
+
+- Link titles are read by the main process with a plain HTTP request (8 second timeout, first 256 KB). Pages behind a sign-in return the sign-in page's title. In the browser preview, titles are made up from the URL because the real fetch needs Electron.
+
+- Files are read fully into memory for hashing-free operations such as vault encrypt, and preview. Very large vault files are slow.
+- Text extraction covers plain-text formats only. PDF, Word and Excel contents are not indexed.
+- There is no quick capture; a floating capture box is on the roadmap.
+- The browser mock's search is substring matching, not FTS5.
+
+## Workspaces in development
+
+The base folder (default `~/.notehub`) holds `app.json` and `workspaces/<name>/`. A development run (`npm start`, not packaged) always starts from `~/.notehub-dev` and keeps its own `location.json`, AI keys and window state in the `Note Hub Dev` app data folder, so it never touches the installed app's data and both can run at once. Make a workspace for testing from the switcher under the logo. `Config` (in `main/config.js`) is the only code that knows the layout; everything else uses `config.baseDir` (the current workspace's folder) and `config.dir(name)`.
+
+## Adding or updating a library
+
+The library catalog lives inside the app folder: `notehub/contrib/libraries.json`, `notehub/contrib/README.md` and `notehub/contrib/licenses/` (paths relative to the repository root). Run `npm run licenses` from `notehub/` to refresh the list shown in Settings > About. Keep protected licence texts and vendor files unchanged; installed package licences are read directly where configured in `scripts/licenses.js`.
+
+## Tests
+
+- `npm test` runs the unit tests, including `test/templates.test.js` (template packages, seeding, path safety) and `test/note-workflows.test.js` (note actions, note templates and rebuilding the index from the files) and `test/db.test.js` (the schema, and refusing a database from a newer build).
+
+- `npm run test:e2e` starts the real app with Playwright in a temporary user-data folder (`NOTEHUB_TEST_USER_DATA_DIR`) and installs a template through the workspace menu. Run `npx playwright install` once if it asks for browsers. Tests that need a particular window size resize the real window with `resizeWindow` (`e2e/windowHelpers.js`) rather than emulating a viewport, so the layout reflows exactly as it does for a person.
+- The version in `package.json` is `major.minor.build`, for example `0.1.125`, and Settings > About shows it. Change major and minor by hand when a release calls for it (`0.2.0`, `1.0.0`); leave the third part alone. `npm run pack` and every `npm run dist` command raise the build number by one first (`scripts/bump-build.js`) and write it as the third part, into `buildNumber`, `build.buildVersion` (the macOS bundle version) and `package-lock.json`. The build number never goes back, so every build is higher than the last, which the Microsoft Store requires. Commit the change with the build. `npm run bump-build` raises it by hand.

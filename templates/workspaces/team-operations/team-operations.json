@@ -1,0 +1,351 @@
+{
+  "format": 1,
+  "id": "team-operations",
+  "name": "Team operations",
+  "domain": "Small team",
+  "description": "The weekly rhythm of a six-person customer support team: meeting notes with action items, tasks that wait on each other, a wiki with the escalation process and onboarding guide. Wiki is on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "wikiEnabled": true,
+    "tablesEnabled": true,
+    "projectsEnabled": false,
+    "whiteboardsEnabled": true
+  },
+  "people": [
+    {
+      "name": "Nadia Rahman"
+    },
+    {
+      "name": "Owen Reyes"
+    },
+    {
+      "name": "Grace Liu"
+    },
+    {
+      "name": "Tariq Hassan"
+    },
+    {
+      "name": "Beth Collins"
+    }
+  ],
+  "lists": [
+    "Support/Weekly work",
+    "Support/Improvements",
+    "Meetings",
+    "Hiring"
+  ],
+  "wikis": {
+    "Support handbook": [
+      {
+        "path": "Escalation process",
+        "text": "# Escalation process\n\n1. **Severity 1** (service down): page the on-call engineer, post in the incident channel, tell the support lead.\n2. **Severity 2** (feature broken for several customers): create a ticket for engineering within one hour.\n3. **Severity 3** (single customer, workaround exists): handle in the queue and follow up in 24 hours.\n\n## After the incident\nWrite a short summary the same day. See [[Onboarding guide]] for how new teammates learn this."
+      },
+      {
+        "path": "Onboarding guide",
+        "text": "# Onboarding guide\n\n## Week 1\n- Shadow two shifts\n- Read the [[Escalation process]]\n- Answer ten tickets with a buddy reviewing\n\n## Week 2\n- Handle the queue alone for two hours a day\n- Present one tricky ticket at the weekly review"
+      },
+      {
+        "path": "Tone of voice",
+        "text": "# Tone of voice\n\nPlain words, short sentences. Say what we did and what happens next. Apologise once, then fix it."
+      }
+    ]
+  },
+  "items": [
+    {
+      "k": "macro",
+      "type": "task",
+      "title": "Rewrite the refund macros",
+      "list": "Support/Improvements",
+      "due": 5,
+      "people": [
+        "Grace Liu"
+      ],
+      "checklist": [
+        "Collect the current macros",
+        "Rewrite in plain language",
+        "Review with Nadia"
+      ]
+    },
+    {
+      "k": "dash",
+      "type": "task",
+      "title": "Set up the weekly response-time dashboard",
+      "list": "Support/Improvements",
+      "due": 10,
+      "people": [
+        "Tariq Hassan"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Review the dashboard numbers with the team",
+      "list": "Support/Improvements",
+      "due": 12,
+      "people": [
+        "Nadia Rahman"
+      ],
+      "blockedBy": [
+        "dash"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Publish the updated refund macros",
+      "list": "Support/Improvements",
+      "due": 8,
+      "people": [
+        "Grace Liu"
+      ],
+      "blockedBy": [
+        "macro"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Reply to the backlog older than 3 days",
+      "list": "Support/Weekly work",
+      "due": 1,
+      "people": [
+        "Owen Reyes",
+        "Beth Collins"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Book on-call rota for next month",
+      "list": "Support/Weekly work",
+      "due": 6,
+      "people": [
+        "Nadia Rahman"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Interview support candidates (2 slots)",
+      "list": "Hiring",
+      "due": 4,
+      "people": [
+        "Nadia Rahman",
+        "Owen Reyes"
+      ]
+    },
+    {
+      "type": "note",
+      "title": "Weekly support review",
+      "list": "Meetings",
+      "people": [
+        "Nadia Rahman",
+        "Owen Reyes",
+        "Grace Liu",
+        "Tariq Hassan",
+        "Beth Collins"
+      ],
+      "body": "## Agenda\n- Last week in numbers\n- Tricky tickets\n- Process changes\n\n## Notes\nResponse time improved to 3h 10m. Refund tickets are still the top contact reason.\n\n## Action items\n- [ ] Grace: finish the refund macros\n- [ ] Tariq: dashboard ready before the next review\n- [ ] Nadia: confirm interview slots",
+      "fields": {
+        "Meeting date": 2
+      }
+    },
+    {
+      "type": "note",
+      "title": "Retro: major incident last Tuesday",
+      "list": "Meetings",
+      "people": [
+        "Nadia Rahman",
+        "Owen Reyes",
+        "Tariq Hassan"
+      ],
+      "body": "## Notes\nCustomers waited 40 minutes for an update. We agreed to post an update every 20 minutes during incidents.\n\n## Action items\n- [x] Add the update rule to the escalation process\n- [ ] Owen: draft the status page template",
+      "fields": {
+        "Meeting date": -5
+      }
+    },
+    {
+      "type": "note",
+      "title": "Top contact reasons, last 4 weeks",
+      "list": "Support/Improvements",
+      "body": "# Top contact reasons\n\n1. Refund status (31%)\n2. Login problems (18%)\n3. Invoice questions (14%)\n4. Feature questions (12%)\n\nIdea: a refund status page would remove about a third of the queue."
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Hiring",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: Support tickets\nrows: 8\n```\n\n```form\ntable: Support tickets\n```\n\n```chart\ntable: Support tickets\nchart: Queue by status\nsize: fit\n```\n\n## Reference files\n{{doc:runbook}}\n{{doc:queue}}\n{{doc:handoff}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "runbook",
+        "queue",
+        "handoff"
+      ]
+    }
+  ],
+  "revision": 5,
+  "tables": [
+    {
+      "name": "Support tickets",
+      "list": "Support/Weekly work",
+      "fields": [
+        {
+          "key": "ticket",
+          "label": "Ticket",
+          "type": "text"
+        },
+        {
+          "key": "opened",
+          "label": "Opened",
+          "type": "date"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "choice",
+          "options": [
+            "Email",
+            "Chat",
+            "Web"
+          ]
+        },
+        {
+          "key": "topic",
+          "label": "Topic",
+          "type": "choice",
+          "options": [
+            "Refund",
+            "Login",
+            "Invoice",
+            "Booking",
+            "Other"
+          ]
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "choice",
+          "options": [
+            "Urgent",
+            "High",
+            "Normal",
+            "Low"
+          ]
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "choice",
+          "options": [
+            "Open",
+            "Waiting",
+            "Escalated",
+            "Resolved"
+          ]
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "choice",
+          "options": [
+            "Grace",
+            "Tariq",
+            "Nadia",
+            "Owen"
+          ]
+        },
+        {
+          "key": "firstResponse",
+          "label": "First response (min)",
+          "type": "number"
+        },
+        {
+          "key": "csat",
+          "label": "Satisfaction",
+          "type": "rating",
+          "max": 5
+        }
+      ],
+      "form": "Log each ticket with owner, status, response time and satisfaction.",
+      "charts": [
+        {
+          "version": 1,
+          "name": "Queue by status",
+          "type": "bar",
+          "dimensions": [
+            {
+              "field": "status"
+            }
+          ],
+          "metrics": [
+            {
+              "aggregate": "count"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "name": "Tickets by channel",
+          "type": "pie",
+          "dimensions": [
+            {
+              "field": "channel"
+            }
+          ],
+          "metrics": [
+            {
+              "aggregate": "count"
+            }
+          ]
+        }
+      ],
+      "rowsFile": "datasets/support-tickets.json"
+    }
+  ],
+  "documents": [
+    {
+      "key": "runbook",
+      "file": "documents/escalation-runbook.md",
+      "title": "Escalation runbook",
+      "list": "Support/Improvements",
+      "folder": "Reference"
+    },
+    {
+      "key": "queue",
+      "file": "documents/support-export.csv",
+      "title": "Sample support export.csv",
+      "list": "Support/Weekly work",
+      "folder": "Data exports"
+    },
+    {
+      "key": "handoff",
+      "file": "documents/shift-handoff.txt",
+      "title": "Shift handoff.txt",
+      "list": "Support/Weekly work",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Support workflow",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Hiring",
+      "file": "drawings/team-operations-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Support workflow workflow",
+      "file": "drawings/team-operations-diagram.excalidraw"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Meeting date",
+      "kind": "date",
+      "targets": [
+        "note"
+      ]
+    }
+  ]
+}

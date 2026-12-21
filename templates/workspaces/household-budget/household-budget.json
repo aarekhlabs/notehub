@@ -1,0 +1,331 @@
+{
+  "format": 1,
+  "id": "household-budget",
+  "name": "Household budget",
+  "domain": "Personal finance",
+  "description": "A couple tracking spending: an expenses table with a form, a monthly budget table, charts by category and by month, and bill reminders. Tables are on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "tablesEnabled": true,
+    "wikiEnabled": false,
+    "projectsEnabled": false,
+    "whiteboardsEnabled": false
+  },
+  "people": [
+    {
+      "name": "Mei"
+    },
+    {
+      "name": "Tom"
+    }
+  ],
+  "lists": [
+    "Money/Bills",
+    "Money/Savings",
+    "Home"
+  ],
+  "images": {
+    "split": {
+      "title": "Where the money goes this month",
+      "file": "images/split.svg"
+    }
+  },
+  "tables": [
+    {
+      "name": "Expenses",
+      "list": "Money/Bills",
+      "form": "Add each purchase after you pay. Pick who paid and the category.",
+      "fields": [
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date"
+        },
+        {
+          "key": "what",
+          "label": "What",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "options": [
+            "Housing",
+            "Groceries",
+            "Transport",
+            "Eating out",
+            "Health",
+            "Fun"
+          ]
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "currency",
+          "currency": "USD"
+        },
+        {
+          "key": "who",
+          "label": "Paid by",
+          "type": "choice",
+          "options": [
+            "Mei",
+            "Tom"
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "version": 1,
+          "name": "Spending by category",
+          "type": "pie",
+          "dimensions": [
+            {
+              "field": "category"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "amount",
+              "aggregate": "sum"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "name": "Spending by month",
+          "type": "column",
+          "dimensions": [
+            {
+              "field": "date",
+              "by": "month"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "amount",
+              "aggregate": "sum"
+            }
+          ]
+        }
+      ],
+      "rowsFile": "datasets/expenses.json"
+    },
+    {
+      "name": "Monthly budget",
+      "list": "Money/Savings",
+      "fields": [
+        {
+          "key": "month",
+          "label": "Month",
+          "type": "month"
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "choice",
+          "options": [
+            "Housing",
+            "Groceries",
+            "Transport",
+            "Eating out",
+            "Health",
+            "Fun"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "type": "currency",
+          "currency": "USD"
+        },
+        {
+          "key": "actual",
+          "label": "Actual",
+          "type": "currency",
+          "currency": "USD"
+        }
+      ],
+      "charts": [
+        {
+          "version": 1,
+          "name": "Budget vs actual",
+          "type": "combo",
+          "dimensions": [
+            {
+              "field": "category"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "actual",
+              "aggregate": "sum",
+              "label": "Actual"
+            },
+            {
+              "field": "budget",
+              "aggregate": "sum",
+              "label": "Budget",
+              "as": "line"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "name": "Budget check",
+          "type": "table",
+          "dimensions": [
+            {
+              "field": "category"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "budget",
+              "aggregate": "sum",
+              "label": "Budget"
+            },
+            {
+              "field": "actual",
+              "aggregate": "sum",
+              "label": "Actual"
+            },
+            {
+              "field": "$over_budget",
+              "aggregate": "sum",
+              "label": "Over budget"
+            }
+          ],
+          "sort": {
+            "by": "metric",
+            "index": 2,
+            "desc": true
+          }
+        }
+      ],
+      "rowsFile": "datasets/monthly-budget.json",
+      "calculated": [
+        {
+          "key": "over_budget",
+          "label": "Over budget",
+          "formula": "[Actual] - [Budget]",
+          "format": "currency"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "type": "task",
+      "title": "Pay the electricity bill",
+      "list": "Money/Bills",
+      "due": 3,
+      "people": [
+        "Tom"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Renew car insurance (compare three quotes)",
+      "list": "Money/Bills",
+      "due": 14,
+      "people": [
+        "Mei"
+      ],
+      "checklist": [
+        "Ask for a quote from the current insurer",
+        "Check two comparison sites",
+        "Decide and cancel the old policy"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Move $400 to the holiday fund",
+      "list": "Money/Savings",
+      "due": 5,
+      "people": [
+        "Mei"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Fix the dripping kitchen tap",
+      "list": "Home",
+      "due": 9,
+      "people": [
+        "Tom"
+      ]
+    },
+    {
+      "type": "note",
+      "title": "How we split costs",
+      "list": "Money/Bills",
+      "images": [
+        "split"
+      ],
+      "body": "# How we split costs\n\nShared costs (rent, groceries, utilities) are split 55 / 45 in line with income. Personal spending stays separate.\n\n{{img:split}}\n\nAt the end of each month we add up who paid what in the **Expenses** table and settle the difference."
+    },
+    {
+      "type": "note",
+      "title": "Savings goals this year",
+      "list": "Money/Savings",
+      "body": "# Goals\n- Holiday fund: $3,000 by next June\n- Emergency fund: three months of costs\n- New laptop for Mei: $1,200 by March"
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Home",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: Expenses\nrows: 8\n```\n\n```form\ntable: Expenses\n```\n\n```chart\ntable: Expenses\nchart: Spending by category\nsize: fit\n```\n\n## Reference files\n{{doc:guide}}\n{{doc:receipts}}\n{{doc:summary}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "guide",
+        "receipts",
+        "summary"
+      ]
+    }
+  ],
+  "revision": 5,
+  "documents": [
+    {
+      "key": "guide",
+      "file": "documents/monthly-close.md",
+      "title": "Monthly close guide",
+      "list": "Money/Bills",
+      "folder": "Reference"
+    },
+    {
+      "key": "receipts",
+      "file": "documents/sample-receipts.csv",
+      "title": "Sample receipts.csv",
+      "list": "Money/Bills",
+      "folder": "Data exports"
+    },
+    {
+      "key": "summary",
+      "file": "documents/monthly-summary.pdf",
+      "title": "Monthly summary.pdf",
+      "list": "Money/Savings",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Household money map",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Home",
+      "file": "drawings/household-budget-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Household money map workflow",
+      "file": "drawings/household-budget-diagram.excalidraw"
+    }
+  ]
+}

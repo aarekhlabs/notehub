@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "id": "trip-planning",
+  "name": "Family trip",
+  "domain": "Travel and events",
+  "description": "Planning a week in Lisbon for a family of four: tasks before leaving, flights and tours as meetings on the calendar, an itinerary, and a packing and budget table. Tables are on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "tablesEnabled": true,
+    "wikiEnabled": false,
+    "projectsEnabled": false,
+    "whiteboardsEnabled": false,
+    "calendarTypes": [
+      "task",
+      "meeting",
+      "note"
+    ]
+  },
+  "people": [
+    {
+      "name": "Sofia"
+    },
+    {
+      "name": "Daniel"
+    }
+  ],
+  "lists": [
+    "Lisbon trip/Before we go",
+    "Lisbon trip/On the trip",
+    "Lisbon trip/Ideas"
+  ],
+  "images": {
+    "route": {
+      "title": "Our week in Lisbon",
+      "file": "images/route.svg"
+    }
+  },
+  "tables": [
+    {
+      "name": "Packing and budget",
+      "list": "Lisbon trip/Before we go",
+      "fields": [
+        {
+          "key": "item",
+          "label": "Item",
+          "type": "text"
+        },
+        {
+          "key": "who",
+          "label": "For",
+          "type": "choice",
+          "options": [
+            "Sofia",
+            "Daniel",
+            "Kids",
+            "Everyone"
+          ]
+        },
+        {
+          "key": "packed",
+          "label": "Packed",
+          "type": "yesno"
+        },
+        {
+          "key": "cost",
+          "label": "Cost",
+          "type": "currency",
+          "currency": "EUR"
+        }
+      ],
+      "rowsFile": "datasets/packing-and-budget.json"
+    }
+  ],
+  "items": [
+    {
+      "type": "task",
+      "title": "Book the apartment in Alfama",
+      "list": "Lisbon trip/Before we go",
+      "due": -3,
+      "done": true,
+      "people": [
+        "Sofia"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Check passports are valid for 6 months",
+      "list": "Lisbon trip/Before we go",
+      "due": 3,
+      "people": [
+        "Daniel"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Buy tickets for Sintra palace",
+      "list": "Lisbon trip/Before we go",
+      "due": 10,
+      "people": [
+        "Sofia"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Arrange the airport transfer",
+      "list": "Lisbon trip/Before we go",
+      "due": 12,
+      "people": [
+        "Daniel"
+      ],
+      "checklist": [
+        "Compare taxi and shuttle",
+        "Book for 4 people and 5 bags"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Pack the carry-on bags",
+      "list": "Lisbon trip/Before we go",
+      "due": 19
+    },
+    {
+      "type": "task",
+      "title": "Download offline maps",
+      "list": "Lisbon trip/Before we go",
+      "due": 18
+    },
+    {
+      "type": "note",
+      "title": "Flight to Lisbon, 07:40",
+      "list": "Lisbon trip/On the trip",
+      "tags": [
+        "flight"
+      ],
+      "body": "Check in online the day before. Gate opens 90 minutes before departure.",
+      "fields": {
+        "Meeting date": 21
+      }
+    },
+    {
+      "type": "note",
+      "title": "Pastéis de Belém and the tower",
+      "list": "Lisbon trip/On the trip",
+      "body": "Morning at Belém. Lunch nearby, back by tram.",
+      "fields": {
+        "Meeting date": 23
+      }
+    },
+    {
+      "type": "note",
+      "title": "Day trip to Sintra",
+      "list": "Lisbon trip/On the trip",
+      "body": "Train from Rossio at 09:10. Palace tickets are timed for 11:00.",
+      "fields": {
+        "Meeting date": 25
+      }
+    },
+    {
+      "type": "note",
+      "title": "Flight home, 18:20",
+      "list": "Lisbon trip/On the trip",
+      "tags": [
+        "flight"
+      ],
+      "fields": {
+        "Meeting date": 28
+      }
+    },
+    {
+      "type": "note",
+      "title": "Itinerary",
+      "list": "Lisbon trip/On the trip",
+      "images": [
+        "route"
+      ],
+      "body": "# Itinerary\n\n{{img:route}}\n\n- **Day 1:** arrive, apartment, walk around Alfama\n- **Day 2:** Belém, the tower, pastéis\n- **Day 3:** tram 28, castle, sunset viewpoint\n- **Day 4:** Sintra\n- **Day 5:** beach at Cascais\n- **Day 6:** slow morning, shopping, last dinner"
+    },
+    {
+      "type": "note",
+      "title": "Restaurant ideas",
+      "list": "Lisbon trip/Ideas",
+      "body": "# Restaurants\n- Seafood near the river, book ahead\n- A tasca in Alfama with live fado (Sofia's pick)\n- Pizza night for the kids near the apartment"
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Lisbon trip/Ideas",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: Packing and budget\nrows: 8\n```\n\n```form\ntable: Packing and budget\n```\n\n## Reference files\n{{doc:itinerary}}\n{{doc:reservations}}\n{{doc:travelPdf}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "itinerary",
+        "reservations",
+        "travelPdf"
+      ]
+    }
+  ],
+  "revision": 3,
+  "documents": [
+    {
+      "key": "itinerary",
+      "file": "documents/lisbon-itinerary.md",
+      "title": "Lisbon itinerary",
+      "list": "Lisbon trip/On the trip",
+      "folder": "Reference"
+    },
+    {
+      "key": "reservations",
+      "file": "documents/reservations.csv",
+      "title": "Reservations.csv",
+      "list": "Lisbon trip/Before we go",
+      "folder": "Data exports"
+    },
+    {
+      "key": "travelPdf",
+      "file": "documents/travel-summary.pdf",
+      "title": "Travel summary.pdf",
+      "list": "Lisbon trip/Before we go",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Trip route board",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Lisbon trip/Ideas",
+      "file": "drawings/trip-planning-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Trip route board workflow",
+      "file": "drawings/trip-planning-diagram.excalidraw"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Meeting date",
+      "kind": "date",
+      "targets": [
+        "note"
+      ]
+    }
+  ]
+}

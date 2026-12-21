@@ -1,0 +1,362 @@
+[
+  {
+    "item": "Passports and tickets",
+    "who": "Everyone",
+    "packed": true,
+    "cost": 0
+  },
+  {
+    "item": "Travel adapters",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 18
+  },
+  {
+    "item": "Sun hats",
+    "who": "Kids",
+    "packed": false,
+    "cost": 24
+  },
+  {
+    "item": "Comfortable walking shoes",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 0
+  },
+  {
+    "item": "Rain jackets",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 0
+  },
+  {
+    "item": "Sintra palace tickets",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 92
+  },
+  {
+    "item": "Tram 28 day passes",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 44
+  },
+  {
+    "item": "Travel insurance",
+    "who": "Everyone",
+    "packed": true,
+    "cost": 86
+  },
+  {
+    "item": "Passports and tickets (record 009)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 54.6
+  },
+  {
+    "item": "Travel adapters (record 010)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 51.3
+  },
+  {
+    "item": "Sun hats (record 011)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 61
+  },
+  {
+    "item": "Comfortable walking shoes (record 012)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 65.7
+  },
+  {
+    "item": "Rain jackets (record 013)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 69.4
+  },
+  {
+    "item": "Sintra palace tickets (record 014)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 140.1
+  },
+  {
+    "item": "Tram 28 day passes (record 015)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 95.8
+  },
+  {
+    "item": "Travel insurance (record 016)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 141.5
+  },
+  {
+    "item": "Passports and tickets (record 017)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 84.2
+  },
+  {
+    "item": "Travel adapters (record 018)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 80.9
+  },
+  {
+    "item": "Sun hats (record 019)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 90.6
+  },
+  {
+    "item": "Comfortable walking shoes (record 020)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 95.3
+  },
+  {
+    "item": "Rain jackets (record 021)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 99
+  },
+  {
+    "item": "Sintra palace tickets (record 022)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 169.7
+  },
+  {
+    "item": "Tram 28 day passes (record 023)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 125.4
+  },
+  {
+    "item": "Travel insurance (record 024)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 171.1
+  },
+  {
+    "item": "Passports and tickets (record 025)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 113.8
+  },
+  {
+    "item": "Travel adapters (record 026)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 110.5
+  },
+  {
+    "item": "Sun hats (record 027)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 25.2
+  },
+  {
+    "item": "Comfortable walking shoes (record 028)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 29.9
+  },
+  {
+    "item": "Rain jackets (record 029)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 33.6
+  },
+  {
+    "item": "Sintra palace tickets (record 030)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 104.3
+  },
+  {
+    "item": "Tram 28 day passes (record 031)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 60
+  },
+  {
+    "item": "Travel insurance (record 032)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 105.7
+  },
+  {
+    "item": "Passports and tickets (record 033)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 48.4
+  },
+  {
+    "item": "Travel adapters (record 034)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 45.1
+  },
+  {
+    "item": "Sun hats (record 035)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 54.8
+  },
+  {
+    "item": "Comfortable walking shoes (record 036)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 59.5
+  },
+  {
+    "item": "Rain jackets (record 037)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 63.2
+  },
+  {
+    "item": "Sintra palace tickets (record 038)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 133.9
+  },
+  {
+    "item": "Tram 28 day passes (record 039)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 89.6
+  },
+  {
+    "item": "Travel insurance (record 040)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 135.3
+  },
+  {
+    "item": "Passports and tickets (record 041)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 78
+  },
+  {
+    "item": "Travel adapters (record 042)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 74.7
+  },
+  {
+    "item": "Sun hats (record 043)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 84.4
+  },
+  {
+    "item": "Comfortable walking shoes (record 044)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 89.1
+  },
+  {
+    "item": "Rain jackets (record 045)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 92.8
+  },
+  {
+    "item": "Sintra palace tickets (record 046)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 163.5
+  },
+  {
+    "item": "Tram 28 day passes (record 047)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 119.2
+  },
+  {
+    "item": "Travel insurance (record 048)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 164.9
+  },
+  {
+    "item": "Passports and tickets (record 049)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 107.6
+  },
+  {
+    "item": "Travel adapters (record 050)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 104.3
+  },
+  {
+    "item": "Sun hats (record 051)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 114
+  },
+  {
+    "item": "Comfortable walking shoes (record 052)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 118.7
+  },
+  {
+    "item": "Rain jackets (record 053)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 27.4
+  },
+  {
+    "item": "Sintra palace tickets (record 054)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 98.1
+  },
+  {
+    "item": "Tram 28 day passes (record 055)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 53.8
+  },
+  {
+    "item": "Travel insurance (record 056)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 99.5
+  },
+  {
+    "item": "Passports and tickets (record 057)",
+    "who": "Sofia",
+    "packed": true,
+    "cost": 42.2
+  },
+  {
+    "item": "Travel adapters (record 058)",
+    "who": "Daniel",
+    "packed": false,
+    "cost": 38.9
+  },
+  {
+    "item": "Sun hats (record 059)",
+    "who": "Kids",
+    "packed": true,
+    "cost": 48.6
+  },
+  {
+    "item": "Comfortable walking shoes (record 060)",
+    "who": "Everyone",
+    "packed": false,
+    "cost": 53.3
+  }
+]

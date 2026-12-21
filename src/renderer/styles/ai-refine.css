@@ -1,0 +1,32 @@
+/* Editor AI refinement: an explicit, non-mutating original/proposal preview. */
+.ai-refine-trigger { flex-shrink: 0; }
+.ai-refine-modal { max-width: calc(100vw - var(--s6)); }
+.ai-refine-body { display: grid; gap: var(--s3); min-width: 0; }
+.ai-refine-field { display: grid; gap: var(--s2); }
+.ai-refine-parameter { width: 100%; }
+.ai-refine-parameters[hidden] { display: none; }
+.ai-refine-comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); }
+.ai-refine-comparison section { min-width: 0; }
+.ai-refine-comparison h4 { margin: 0 0 var(--s2); }
+.ai-refine-source {
+  margin: 0;
+  padding: var(--s3);
+  min-height: 10em;
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: var(--ui-fs);
+  color: var(--foreground);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+}
+.ai-refine-error { margin: 0; color: var(--danger-fg); }
+.ai-refine-error:empty { display: none; }
+.ai-refine-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--s2); }
+@media (max-width: 640px) {
+  .ai-refine-comparison { grid-template-columns: minmax(0, 1fr); }
+  .ai-refine-source { max-height: 23vh; }
+}

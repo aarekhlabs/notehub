@@ -1,0 +1,587 @@
+[
+  {
+    "id": "floating-ui-dom",
+    "name": "Floating UI DOM",
+    "version": "1.8.0",
+    "license": "MIT",
+    "url": "https://floating-ui.com/",
+    "repository": "https://github.com/floating-ui/floating-ui",
+    "use": "Offline placement and viewport collision handling for menus and pickers."
+  },
+  {
+    "id": "floating-ui-core",
+    "name": "Floating UI Core",
+    "version": "1.8.0",
+    "license": "MIT",
+    "url": "https://floating-ui.com/",
+    "repository": "https://github.com/floating-ui/floating-ui",
+    "use": "Core placement calculations bundled with Floating UI DOM."
+  },
+  {
+    "id": "floating-ui-utils",
+    "name": "Floating UI Utilities",
+    "version": "0.2.12",
+    "license": "MIT",
+    "url": "https://floating-ui.com/",
+    "repository": "https://github.com/floating-ui/floating-ui",
+    "use": "Shared internal helpers bundled with Floating UI DOM."
+  },
+  {
+    "id": "chokidar",
+    "name": "Chokidar",
+    "version": "6.0.0",
+    "license": "MIT",
+    "url": "https://github.com/paulmillr/chokidar",
+    "repository": "https://github.com/paulmillr/chokidar",
+    "use": "Cross-platform file watching for external workspace item and data changes."
+  },
+  {
+    "id": "exceljs",
+    "name": "ExcelJS",
+    "version": "4.4.0",
+    "license": "MIT",
+    "url": "https://github.com/exceljs/exceljs",
+    "repository": "https://github.com/exceljs/exceljs",
+    "use": "Styled offline Excel workbooks with dates, grouped rows, freeze panes, widths and Gantt cells."
+  },
+  {
+    "id": "dagre",
+    "name": "Dagre",
+    "version": "3.1.3",
+    "license": "MIT",
+    "url": "https://github.com/dagrejs/dagre",
+    "repository": "https://github.com/dagrejs/dagre",
+    "use": "Offline left-to-right layout for task dependency graphs."
+  },
+  {
+    "id": "dagrejs-graphlib",
+    "name": "Dagre Graphlib",
+    "version": "4.0.6",
+    "license": "MIT",
+    "url": "https://github.com/dagrejs/graphlib",
+    "repository": "https://github.com/dagrejs/graphlib",
+    "use": "Directed graph structure bundled with Dagre."
+  },
+  {
+    "id": "hpcc-graphviz",
+    "name": "HPCC WebAssembly Graphviz",
+    "version": "1.30.0",
+    "license": "Apache-2.0 (wrapper); EPL-2.0 (Graphviz)",
+    "url": "https://github.com/hpcc-systems/hpcc-js-wasm",
+    "repository": "https://github.com/hpcc-systems/hpcc-js-wasm",
+    "use": "Real Graphviz DOT layout with its WASM embedded in the offline diagram bundle."
+  },
+  {
+    "id": "graphviz",
+    "name": "Graphviz",
+    "version": "bundled by @hpcc-js/wasm-graphviz 1.30.0",
+    "license": "EPL-2.0",
+    "url": "https://graphviz.org/license/",
+    "repository": "https://gitlab.com/graphviz/graphviz",
+    "use": "The Graphviz layout engine compiled to WASM. Standard EPL-2.0 text is read from the installed Bytefield package."
+  },
+  {
+    "id": "wavedrom",
+    "name": "WaveDrom",
+    "version": "3.8.0",
+    "license": "MIT",
+    "url": "https://github.com/wavedrom/wavedrom",
+    "repository": "https://github.com/wavedrom/wavedrom",
+    "use": "WaveJSON timing, logic and register diagrams, including the locally bundled default skin."
+  },
+  {
+    "id": "vega",
+    "name": "Vega",
+    "version": "6.4.0",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/vega/vega",
+    "repository": "https://github.com/vega/vega",
+    "use": "SVG rendering of compiled Vega-Lite specifications, with network/resource loaders disabled."
+  },
+  {
+    "id": "vega-lite",
+    "name": "Vega-Lite",
+    "version": "6.5.0",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/vega/vega-lite",
+    "repository": "https://github.com/vega/vega-lite",
+    "use": "Compiles JSON chart specifications using inline or app-loaded relative local datasets."
+  },
+  {
+    "id": "vega-interpreter",
+    "name": "Vega expression interpreter",
+    "version": "2.3.2",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/vega/vega",
+    "repository": "https://github.com/vega/vega",
+    "use": "Interprets compiler-generated expressions without JavaScript eval or Function constructors."
+  },
+  {
+    "id": "d3-dsv",
+    "name": "D3 delimiter-separated values",
+    "version": "3.0.1",
+    "license": "ISC",
+    "url": "https://github.com/d3/d3-dsv",
+    "repository": "https://github.com/d3/d3-dsv",
+    "use": "CSP-safe parseRows CSV/TSV readers registered with Vega's format loader."
+  },
+  {
+    "id": "nomnoml",
+    "name": "Nomnoml",
+    "version": "1.7.0",
+    "license": "MIT",
+    "url": "https://github.com/skanaar/nomnoml",
+    "repository": "https://github.com/skanaar/nomnoml",
+    "use": "Local SVG rendering of Nomnoml's UML diagram DSL."
+  },
+  {
+    "id": "svgbob-wasm",
+    "name": "Svgbob WebAssembly",
+    "version": "1.0.0",
+    "license": "Apache-2.0 or MIT",
+    "url": "https://github.com/agoose77/svgbob-wasm",
+    "repository": "https://github.com/agoose77/svgbob-wasm",
+    "use": "Real Svgbob ASCII-diagram rendering, with all WASM bytes inlined at build time."
+  },
+  {
+    "id": "bytefield-svg",
+    "name": "Bytefield SVG",
+    "version": "1.11.0",
+    "license": "EPL-2.0",
+    "url": "https://github.com/Deep-Symmetry/bytefield-svg",
+    "repository": "https://github.com/Deep-Symmetry/bytefield-svg",
+    "use": "Bytefield EDN/Clojure DSL diagrams using its bundled Small Clojure Interpreter."
+  },
+  {
+    "id": "graphre",
+    "name": "Graphre",
+    "version": "0.1.3",
+    "license": "MIT",
+    "url": "https://github.com/skanaar/graphre",
+    "repository": "https://github.com/skanaar/graphre",
+    "use": "Nomnoml graph layout."
+  },
+  {
+    "id": "onml",
+    "name": "ONML",
+    "version": "2.3.0",
+    "license": "MIT",
+    "url": "https://github.com/drom/onml",
+    "repository": "https://github.com/drom/onml",
+    "use": "WaveDrom's SVG JsonML serialization."
+  },
+  {
+    "id": "bit-field",
+    "name": "Bit Field",
+    "version": "1.11.0",
+    "license": "MIT",
+    "url": "https://github.com/wavedrom/bitfield",
+    "repository": "https://github.com/wavedrom/bitfield",
+    "use": "WaveDrom register diagrams."
+  },
+  {
+    "id": "logidrom",
+    "name": "Logidrom",
+    "version": "1.2.1",
+    "license": "MIT",
+    "url": "https://github.com/drom/logidrom",
+    "repository": "https://github.com/drom/logidrom",
+    "use": "WaveDrom logic assignment diagrams."
+  },
+  {
+    "id": "tspan",
+    "name": "Tspan",
+    "version": "0.4.0",
+    "license": "MIT",
+    "url": "https://github.com/drom/tspan",
+    "repository": "https://github.com/drom/tspan",
+    "use": "WaveDrom SVG text layout."
+  },
+  {
+    "id": "dompurify",
+    "name": "DOMPurify",
+    "version": "3.4.17",
+    "license": "Apache-2.0 (offered as Apache-2.0 or MPL-2.0; used under Apache-2.0)",
+    "url": "https://github.com/cure53/DOMPurify",
+    "repository": "https://github.com/cure53/DOMPurify",
+    "use": "Sanitizes converted Word HTML and PlantUML SVG with Note Hub's link and remote-image restrictions."
+  },
+  {
+    "id": "ajv",
+    "name": "Ajv",
+    "version": "8.20.0",
+    "license": "MIT",
+    "url": "https://github.com/ajv-validator/ajv",
+    "repository": "https://github.com/ajv-validator/ajv",
+    "use": "Validates AI tool inputs after provider normalization, without scalar coercion or input mutation."
+  },
+  {
+    "id": "mcp-sdk",
+    "name": "Model Context Protocol TypeScript SDK",
+    "version": "1.32.2",
+    "license": "MIT",
+    "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+    "repository": "https://github.com/modelcontextprotocol/typescript-sdk",
+    "use": "MCP protocol and Streamable HTTP transport behind Note Hub's local-only access and approval rules."
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "version": "45.2.1",
+    "license": "MIT",
+    "url": "https://github.com/electron/electron",
+    "repository": "https://github.com/electron/electron",
+    "use": "Desktop app shell (window, files, menus)."
+  },
+  {
+    "id": "better-sqlite3",
+    "name": "better-sqlite3",
+    "version": "13.0.3",
+    "license": "MIT",
+    "url": "https://github.com/WiseLibs/better-sqlite3",
+    "repository": "https://github.com/WiseLibs/better-sqlite3",
+    "use": "The database used as the index."
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "version": "19.3.1",
+    "license": "MIT",
+    "url": "https://github.com/facebook/react",
+    "repository": "https://github.com/react/react",
+    "use": "Needed by Excalidraw (whiteboards)."
+  },
+  {
+    "id": "react-dom",
+    "name": "React DOM",
+    "version": "19.3.1",
+    "license": "MIT",
+    "url": "https://github.com/facebook/react",
+    "repository": "https://github.com/react/react",
+    "use": "Needed by Excalidraw (whiteboards)."
+  },
+  {
+    "id": "excalidraw",
+    "name": "Excalidraw",
+    "version": "0.18.1",
+    "license": "MIT",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "repository": "https://github.com/excalidraw/excalidraw",
+    "use": "Whiteboards."
+  },
+  {
+    "id": "mermaid-to-excalidraw",
+    "name": "Mermaid to Excalidraw",
+    "version": "3.2.0",
+    "license": "MIT",
+    "url": "https://github.com/excalidraw/mermaid-to-excalidraw",
+    "repository": "https://github.com/excalidraw/mermaid-to-excalidraw",
+    "use": "Offline Mermaid source conversion for editable whiteboard diagrams, with image fallback for unsupported diagram types."
+  },
+  {
+    "id": "pele",
+    "name": "Pele",
+    "version": "1.8.0",
+    "license": "MIT",
+    "url": "https://github.com/excalidraw/mermaid-to-excalidraw",
+    "repository": "https://github.com/obsidianmd/pele",
+    "use": "Local Mermaid parsing and layout for the whiteboard converter."
+  },
+  {
+    "id": "nanoid",
+    "name": "nanoid",
+    "version": "5.1.16",
+    "license": "MIT",
+    "url": "https://github.com/ai/nanoid",
+    "repository": "https://github.com/ai/nanoid",
+    "use": "ID generation bundled with the Mermaid whiteboard converter."
+  },
+  {
+    "id": "markdown-to-text",
+    "name": "Excalidraw Markdown to text",
+    "version": "0.1.2",
+    "license": "MIT",
+    "url": "https://github.com/excalidraw/markdown-to-text",
+    "repository": "https://github.com/danestves/markdown-to-text",
+    "use": "Text handling used by the Mermaid whiteboard converter."
+  },
+  {
+    "id": "mermaid",
+    "name": "Mermaid",
+    "version": "12.2.0",
+    "license": "MIT",
+    "url": "https://github.com/mermaid-js/mermaid",
+    "repository": "https://github.com/mermaid-js/mermaid",
+    "use": "Diagrams from mermaid blocks."
+  },
+  {
+    "id": "plantuml",
+    "name": "PlantUML (@plantuml/core, with Viz.js)",
+    "version": "1.2026.9",
+    "license": "MIT",
+    "url": "https://plantuml.com",
+    "repository": "https://github.com/plantuml/plantuml",
+    "use": "Diagrams from plantuml blocks."
+  },
+  {
+    "id": "markdown-it",
+    "name": "markdown-it",
+    "version": "15.0.3",
+    "license": "MIT",
+    "url": "https://github.com/markdown-it/markdown-it",
+    "repository": "https://github.com/markdown-it/markdown-it",
+    "use": "Turns markdown into the formatted page."
+  },
+  {
+    "id": "codemirror-state",
+    "name": "CodeMirror State",
+    "version": "6.7.6",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/state",
+    "use": "Markdown source document and selection state."
+  },
+  {
+    "id": "codemirror-view",
+    "name": "CodeMirror View",
+    "version": "6.43.15",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/view",
+    "use": "Markdown source editor, rendering, input and accessibility."
+  },
+  {
+    "id": "codemirror-commands",
+    "name": "CodeMirror Commands",
+    "version": "6.11.1",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/commands",
+    "use": "Editor commands and keyboard bindings."
+  },
+  {
+    "id": "codemirror-language",
+    "name": "CodeMirror Language",
+    "version": "6.13.1",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/language",
+    "use": "Markdown syntax highlighting, folding and language support."
+  },
+  {
+    "id": "codemirror-lang-markdown",
+    "name": "CodeMirror Markdown Language",
+    "version": "6.5.2",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/lang-markdown",
+    "use": "Markdown parsing and fenced-code language integration."
+  },
+  {
+    "id": "codemirror-search",
+    "name": "CodeMirror Search",
+    "version": "6.7.2",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://code.haverbeke.berlin/codemirror/search",
+    "use": "In-document source search."
+  },
+  {
+    "id": "codemirror-language-data",
+    "name": "CodeMirror Language Data",
+    "version": "6.5.2",
+    "license": "MIT",
+    "url": "https://codemirror.net/",
+    "repository": "https://github.com/codemirror/language-data",
+    "use": "Offline code-fence language definitions and parsers."
+  },
+  {
+    "id": "tiptap",
+    "name": "TipTap (@tiptap/core, starter-kit and extensions)",
+    "version": "3.32.2",
+    "license": "MIT",
+    "url": "https://github.com/ueberdosis/tiptap",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "use": "The Visual editor. Bundled into src/renderer/build/tiptap.js."
+  },
+  {
+    "id": "prosemirror",
+    "name": "ProseMirror (model, state, view, transform, commands, keymap, history, tables, and others)",
+    "version": "1.x",
+    "license": "MIT",
+    "url": "https://github.com/ProseMirror/prosemirror",
+    "repository": "https://github.com/ProseMirror/prosemirror",
+    "use": "The editing engine under TipTap. Bundled into src/renderer/build/tiptap.js."
+  },
+  {
+    "id": "prosemirror-markdown",
+    "name": "prosemirror-markdown",
+    "version": "1.13.9",
+    "license": "MIT",
+    "url": "https://github.com/ProseMirror/prosemirror-markdown",
+    "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-markdown",
+    "use": "Turns markdown into the Visual editor's document and back. Bundled into src/renderer/build/tiptap.js."
+  },
+  {
+    "id": "linkifyjs",
+    "name": "Linkify",
+    "version": "4.4.0",
+    "license": "MIT",
+    "url": "https://github.com/nfrasser/linkifyjs",
+    "repository": "https://github.com/nfrasser/linkifyjs",
+    "use": "Finds web addresses as you type in the Visual editor (used by TipTap's link extension)."
+  },
+  {
+    "id": "esbuild",
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT",
+    "url": "https://github.com/evanw/esbuild",
+    "repository": "https://github.com/evanw/esbuild",
+    "use": "Bundles the editor libraries. Build tool only; not shipped in the app."
+  },
+  {
+    "id": "prismjs",
+    "name": "Prism",
+    "version": "1.29.0",
+    "license": "MIT",
+    "url": "https://github.com/PrismJS/prism",
+    "repository": "https://github.com/PrismJS/prism",
+    "use": "Colors code blocks."
+  },
+  {
+    "id": "pdfjs",
+    "name": "PDF.js",
+    "version": "3.11.174",
+    "license": "Apache-2.0",
+    "url": "https://github.com/mozilla/pdf.js",
+    "repository": "https://github.com/mozilla/pdf.js",
+    "use": "PDF preview."
+  },
+  {
+    "id": "mammoth",
+    "name": "mammoth",
+    "version": "1.8.0",
+    "license": "BSD-2-Clause",
+    "url": "https://github.com/mwilliamson/mammoth.js",
+    "repository": "https://github.com/mwilliamson/mammoth.js",
+    "use": "Word (.docx) preview."
+  },
+  {
+    "id": "sheetjs",
+    "name": "SheetJS (community edition)",
+    "version": "0.18.5",
+    "license": "Apache-2.0",
+    "url": "https://sheetjs.com",
+    "repository": "https://git.sheetjs.com/sheetjs/sheetjs",
+    "use": "Spreadsheet and CSV preview."
+  },
+  {
+    "id": "jszip",
+    "name": "JSZip",
+    "version": "3.10.1",
+    "license": "MIT (offered as MIT or GPL-3.0; used under MIT)",
+    "url": "https://github.com/Stuk/jszip",
+    "repository": "https://github.com/Stuk/jszip",
+    "use": "Reads PowerPoint (.pptx) previews and constructs Excel and multi-sheet CSV ZIP exports asynchronously."
+  },
+  {
+    "id": "electron-builder",
+    "name": "electron-builder",
+    "version": "26.18.0",
+    "license": "MIT",
+    "url": "https://github.com/electron-userland/electron-builder",
+    "repository": "https://github.com/electron-userland/electron-builder",
+    "use": "Builds the installers (build tool, not shipped)."
+  },
+  {
+    "id": "electron-rebuild",
+    "name": "@electron/rebuild",
+    "version": "4.2.1",
+    "license": "MIT",
+    "url": "https://github.com/electron/rebuild",
+    "repository": "https://github.com/electron/rebuild",
+    "use": "Compiles the database module for Electron (build tool, not shipped)."
+  },
+  {
+    "id": "frappe-gantt",
+    "name": "Frappe Gantt",
+    "version": "1.2.2",
+    "license": "MIT",
+    "url": "https://github.com/frappe/gantt",
+    "repository": "https://github.com/frappe/gantt",
+    "use": "The Gantt chart view."
+  },
+  {
+    "id": "fullcalendar",
+    "name": "FullCalendar",
+    "version": "7.1.3",
+    "license": "MIT",
+    "url": "https://fullcalendar.io/",
+    "repository": "https://github.com/fullcalendar/fullcalendar",
+    "use": "Offline month, week and day views for tasks, notes and whiteboards."
+  },
+  {
+    "id": "tabulator",
+    "name": "Tabulator",
+    "version": "6.7.1",
+    "license": "MIT",
+    "url": "https://tabulator.info/",
+    "repository": "https://github.com/tabulator-tables/tabulator",
+    "use": "Offline virtualized data-grid rendering for table rows and columns."
+  },
+  {
+    "id": "fullcalendar-core",
+    "name": "FullCalendar Core",
+    "version": "7.1.3",
+    "license": "MIT",
+    "url": "https://fullcalendar.io/",
+    "repository": "https://github.com/fullcalendar/fullcalendar",
+    "use": "Calendar state and rendering bundled with FullCalendar."
+  },
+  {
+    "id": "full-ui-headless-calendar",
+    "name": "Full UI Headless Calendar",
+    "version": "7.1.3",
+    "license": "MIT",
+    "url": "https://github.com/fullcalendar/fullcalendar",
+    "repository": "https://github.com/fullcalendar/fullcalendar",
+    "use": "Date and event logic bundled with FullCalendar."
+  },
+  {
+    "id": "preact",
+    "name": "Preact",
+    "version": "10.29.8",
+    "license": "MIT",
+    "url": "https://preactjs.com/",
+    "repository": "https://github.com/preactjs/preact",
+    "use": "Rendering runtime bundled with FullCalendar."
+  },
+  {
+    "id": "chart.js",
+    "name": "Chart.js",
+    "version": "4.6.1",
+    "license": "MIT",
+    "url": "https://github.com/chartjs/Chart.js",
+    "repository": "https://github.com/chartjs/Chart.js",
+    "use": "Draws the charts on table pages and in notes."
+  },
+  {
+    "id": "wunderbaum",
+    "name": "Wunderbaum",
+    "version": "0.15.0",
+    "license": "MIT",
+    "url": "https://github.com/mar10/wunderbaum",
+    "repository": "https://github.com/mar10/wunderbaum",
+    "use": "The folder tree on Documents > All documents (Tree view)."
+  },
+  {
+    "id": "bootstrap-icons",
+    "name": "Bootstrap Icons",
+    "version": "1.13.2",
+    "license": "MIT",
+    "url": "https://github.com/twbs/icons",
+    "repository": "https://github.com/twbs/icons",
+    "use": "Icons used by Wunderbaum for folder and file navigation."
+  }
+]

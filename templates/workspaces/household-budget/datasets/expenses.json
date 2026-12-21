@@ -1,0 +1,674 @@
+[
+  {
+    "date": "-38",
+    "what": "Rent",
+    "category": "Housing",
+    "amount": 1450,
+    "who": "Tom"
+  },
+  {
+    "date": "-36",
+    "what": "Weekly shop, Greenfield Market",
+    "category": "Groceries",
+    "amount": 132.4,
+    "who": "Mei"
+  },
+  {
+    "date": "-33",
+    "what": "Metro pass",
+    "category": "Transport",
+    "amount": 96,
+    "who": "Mei"
+  },
+  {
+    "date": "-30",
+    "what": "Dinner at Luigi's",
+    "category": "Eating out",
+    "amount": 78.5,
+    "who": "Tom"
+  },
+  {
+    "date": "-28",
+    "what": "Pharmacy",
+    "category": "Health",
+    "amount": 24.9,
+    "who": "Mei"
+  },
+  {
+    "date": "-24",
+    "what": "Weekly shop, Greenfield Market",
+    "category": "Groceries",
+    "amount": 141.2,
+    "who": "Tom"
+  },
+  {
+    "date": "-20",
+    "what": "Cinema and popcorn",
+    "category": "Fun",
+    "amount": 42,
+    "who": "Tom"
+  },
+  {
+    "date": "-17",
+    "what": "Fuel",
+    "category": "Transport",
+    "amount": 54.3,
+    "who": "Tom"
+  },
+  {
+    "date": "-12",
+    "what": "Weekly shop, Greenfield Market",
+    "category": "Groceries",
+    "amount": 127.8,
+    "who": "Mei"
+  },
+  {
+    "date": "-9",
+    "what": "Rent",
+    "category": "Housing",
+    "amount": 1450,
+    "who": "Tom"
+  },
+  {
+    "date": "-7",
+    "what": "Brunch with friends",
+    "category": "Eating out",
+    "amount": 61,
+    "who": "Mei"
+  },
+  {
+    "date": "-4",
+    "what": "Weekly shop, Greenfield Market",
+    "category": "Groceries",
+    "amount": 138.6,
+    "who": "Tom"
+  },
+  {
+    "date": "-2",
+    "what": "Metro pass",
+    "category": "Transport",
+    "amount": 96,
+    "who": "Mei"
+  },
+  {
+    "date": "-1",
+    "what": "Dentist check-up",
+    "category": "Health",
+    "amount": 85,
+    "who": "Mei"
+  },
+  {
+    "date": "-119",
+    "what": "Rent (record 015)",
+    "category": "Transport",
+    "amount": 1501.8,
+    "who": "Mei"
+  },
+  {
+    "date": "-106",
+    "what": "Weekly shop, Greenfield Market (record 016)",
+    "category": "Eating out",
+    "amount": 187.9,
+    "who": "Tom"
+  },
+  {
+    "date": "-93",
+    "what": "Metro pass (record 017)",
+    "category": "Health",
+    "amount": 155.2,
+    "who": "Mei"
+  },
+  {
+    "date": "-80",
+    "what": "Dinner at Luigi's (record 018)",
+    "category": "Fun",
+    "amount": 141.4,
+    "who": "Tom"
+  },
+  {
+    "date": "-67",
+    "what": "Pharmacy (record 019)",
+    "category": "Housing",
+    "amount": 91.5,
+    "who": "Mei"
+  },
+  {
+    "date": "-54",
+    "what": "Weekly shop, Greenfield Market (record 020)",
+    "category": "Groceries",
+    "amount": 211.5,
+    "who": "Tom"
+  },
+  {
+    "date": "-41",
+    "what": "Cinema and popcorn (record 021)",
+    "category": "Transport",
+    "amount": 116,
+    "who": "Mei"
+  },
+  {
+    "date": "-28",
+    "what": "Fuel (record 022)",
+    "category": "Eating out",
+    "amount": 132,
+    "who": "Tom"
+  },
+  {
+    "date": "-15",
+    "what": "Weekly shop, Greenfield Market (record 023)",
+    "category": "Health",
+    "amount": 209.2,
+    "who": "Mei"
+  },
+  {
+    "date": "-2",
+    "what": "Rent (record 024)",
+    "category": "Fun",
+    "amount": 1535.1,
+    "who": "Tom"
+  },
+  {
+    "date": "11",
+    "what": "Brunch with friends (record 025)",
+    "category": "Housing",
+    "amount": 149.8,
+    "who": "Mei"
+  },
+  {
+    "date": "24",
+    "what": "Weekly shop, Greenfield Market (record 026)",
+    "category": "Groceries",
+    "amount": 231.1,
+    "who": "Tom"
+  },
+  {
+    "date": "37",
+    "what": "Metro pass (record 027)",
+    "category": "Transport",
+    "amount": 97.2,
+    "who": "Mei"
+  },
+  {
+    "date": "50",
+    "what": "Dentist check-up (record 028)",
+    "category": "Eating out",
+    "amount": 89.9,
+    "who": "Tom"
+  },
+  {
+    "date": "-118",
+    "what": "Rent (record 029)",
+    "category": "Health",
+    "amount": 1458.6,
+    "who": "Mei"
+  },
+  {
+    "date": "-105",
+    "what": "Weekly shop, Greenfield Market (record 030)",
+    "category": "Fun",
+    "amount": 144.7,
+    "who": "Tom"
+  },
+  {
+    "date": "-92",
+    "what": "Metro pass (record 031)",
+    "category": "Housing",
+    "amount": 112,
+    "who": "Mei"
+  },
+  {
+    "date": "-79",
+    "what": "Dinner at Luigi's (record 032)",
+    "category": "Groceries",
+    "amount": 98.2,
+    "who": "Tom"
+  },
+  {
+    "date": "-66",
+    "what": "Pharmacy (record 033)",
+    "category": "Transport",
+    "amount": 48.3,
+    "who": "Mei"
+  },
+  {
+    "date": "-53",
+    "what": "Weekly shop, Greenfield Market (record 034)",
+    "category": "Eating out",
+    "amount": 168.3,
+    "who": "Tom"
+  },
+  {
+    "date": "-40",
+    "what": "Cinema and popcorn (record 035)",
+    "category": "Health",
+    "amount": 72.8,
+    "who": "Mei"
+  },
+  {
+    "date": "-27",
+    "what": "Fuel (record 036)",
+    "category": "Fun",
+    "amount": 88.8,
+    "who": "Tom"
+  },
+  {
+    "date": "-14",
+    "what": "Weekly shop, Greenfield Market (record 037)",
+    "category": "Housing",
+    "amount": 166,
+    "who": "Mei"
+  },
+  {
+    "date": "-1",
+    "what": "Rent (record 038)",
+    "category": "Groceries",
+    "amount": 1491.9,
+    "who": "Tom"
+  },
+  {
+    "date": "12",
+    "what": "Brunch with friends (record 039)",
+    "category": "Transport",
+    "amount": 106.6,
+    "who": "Mei"
+  },
+  {
+    "date": "25",
+    "what": "Weekly shop, Greenfield Market (record 040)",
+    "category": "Eating out",
+    "amount": 187.9,
+    "who": "Tom"
+  },
+  {
+    "date": "38",
+    "what": "Metro pass (record 041)",
+    "category": "Health",
+    "amount": 149,
+    "who": "Mei"
+  },
+  {
+    "date": "51",
+    "what": "Dentist check-up (record 042)",
+    "category": "Fun",
+    "amount": 141.7,
+    "who": "Tom"
+  },
+  {
+    "date": "-117",
+    "what": "Rent (record 043)",
+    "category": "Housing",
+    "amount": 1510.4,
+    "who": "Mei"
+  },
+  {
+    "date": "-104",
+    "what": "Weekly shop, Greenfield Market (record 044)",
+    "category": "Groceries",
+    "amount": 196.5,
+    "who": "Tom"
+  },
+  {
+    "date": "-91",
+    "what": "Metro pass (record 045)",
+    "category": "Transport",
+    "amount": 163.8,
+    "who": "Mei"
+  },
+  {
+    "date": "-78",
+    "what": "Dinner at Luigi's (record 046)",
+    "category": "Eating out",
+    "amount": 150,
+    "who": "Tom"
+  },
+  {
+    "date": "-65",
+    "what": "Pharmacy (record 047)",
+    "category": "Health",
+    "amount": 100.1,
+    "who": "Mei"
+  },
+  {
+    "date": "-52",
+    "what": "Weekly shop, Greenfield Market (record 048)",
+    "category": "Fun",
+    "amount": 220.1,
+    "who": "Tom"
+  },
+  {
+    "date": "-39",
+    "what": "Cinema and popcorn (record 049)",
+    "category": "Housing",
+    "amount": 124.6,
+    "who": "Mei"
+  },
+  {
+    "date": "-26",
+    "what": "Fuel (record 050)",
+    "category": "Groceries",
+    "amount": 140.6,
+    "who": "Tom"
+  },
+  {
+    "date": "-13",
+    "what": "Weekly shop, Greenfield Market (record 051)",
+    "category": "Transport",
+    "amount": 217.8,
+    "who": "Mei"
+  },
+  {
+    "date": "0",
+    "what": "Rent (record 052)",
+    "category": "Eating out",
+    "amount": 1543.7,
+    "who": "Tom"
+  },
+  {
+    "date": "13",
+    "what": "Brunch with friends (record 053)",
+    "category": "Health",
+    "amount": 63.4,
+    "who": "Mei"
+  },
+  {
+    "date": "26",
+    "what": "Weekly shop, Greenfield Market (record 054)",
+    "category": "Fun",
+    "amount": 144.7,
+    "who": "Tom"
+  },
+  {
+    "date": "39",
+    "what": "Metro pass (record 055)",
+    "category": "Housing",
+    "amount": 105.8,
+    "who": "Mei"
+  },
+  {
+    "date": "52",
+    "what": "Dentist check-up (record 056)",
+    "category": "Groceries",
+    "amount": 98.5,
+    "who": "Tom"
+  },
+  {
+    "date": "-116",
+    "what": "Rent (record 057)",
+    "category": "Transport",
+    "amount": 1467.2,
+    "who": "Mei"
+  },
+  {
+    "date": "-103",
+    "what": "Weekly shop, Greenfield Market (record 058)",
+    "category": "Eating out",
+    "amount": 153.3,
+    "who": "Tom"
+  },
+  {
+    "date": "-90",
+    "what": "Metro pass (record 059)",
+    "category": "Health",
+    "amount": 120.6,
+    "who": "Mei"
+  },
+  {
+    "date": "-77",
+    "what": "Dinner at Luigi's (record 060)",
+    "category": "Fun",
+    "amount": 106.8,
+    "who": "Tom"
+  },
+  {
+    "date": "-64",
+    "what": "Pharmacy (record 061)",
+    "category": "Housing",
+    "amount": 56.9,
+    "who": "Mei"
+  },
+  {
+    "date": "-51",
+    "what": "Weekly shop, Greenfield Market (record 062)",
+    "category": "Groceries",
+    "amount": 176.9,
+    "who": "Tom"
+  },
+  {
+    "date": "-38",
+    "what": "Cinema and popcorn (record 063)",
+    "category": "Transport",
+    "amount": 81.4,
+    "who": "Mei"
+  },
+  {
+    "date": "-25",
+    "what": "Fuel (record 064)",
+    "category": "Eating out",
+    "amount": 97.4,
+    "who": "Tom"
+  },
+  {
+    "date": "-12",
+    "what": "Weekly shop, Greenfield Market (record 065)",
+    "category": "Health",
+    "amount": 174.6,
+    "who": "Mei"
+  },
+  {
+    "date": "1",
+    "what": "Rent (record 066)",
+    "category": "Fun",
+    "amount": 1500.5,
+    "who": "Tom"
+  },
+  {
+    "date": "14",
+    "what": "Brunch with friends (record 067)",
+    "category": "Housing",
+    "amount": 115.2,
+    "who": "Mei"
+  },
+  {
+    "date": "27",
+    "what": "Weekly shop, Greenfield Market (record 068)",
+    "category": "Groceries",
+    "amount": 196.5,
+    "who": "Tom"
+  },
+  {
+    "date": "40",
+    "what": "Metro pass (record 069)",
+    "category": "Transport",
+    "amount": 157.6,
+    "who": "Mei"
+  },
+  {
+    "date": "53",
+    "what": "Dentist check-up (record 070)",
+    "category": "Eating out",
+    "amount": 150.3,
+    "who": "Tom"
+  },
+  {
+    "date": "-115",
+    "what": "Rent (record 071)",
+    "category": "Health",
+    "amount": 1519,
+    "who": "Mei"
+  },
+  {
+    "date": "-102",
+    "what": "Weekly shop, Greenfield Market (record 072)",
+    "category": "Fun",
+    "amount": 205.1,
+    "who": "Tom"
+  },
+  {
+    "date": "-89",
+    "what": "Metro pass (record 073)",
+    "category": "Housing",
+    "amount": 172.4,
+    "who": "Mei"
+  },
+  {
+    "date": "-76",
+    "what": "Dinner at Luigi's (record 074)",
+    "category": "Groceries",
+    "amount": 158.6,
+    "who": "Tom"
+  },
+  {
+    "date": "-63",
+    "what": "Pharmacy (record 075)",
+    "category": "Transport",
+    "amount": 108.7,
+    "who": "Mei"
+  },
+  {
+    "date": "-50",
+    "what": "Weekly shop, Greenfield Market (record 076)",
+    "category": "Eating out",
+    "amount": 228.7,
+    "who": "Tom"
+  },
+  {
+    "date": "-37",
+    "what": "Cinema and popcorn (record 077)",
+    "category": "Health",
+    "amount": 133.2,
+    "who": "Mei"
+  },
+  {
+    "date": "-24",
+    "what": "Fuel (record 078)",
+    "category": "Fun",
+    "amount": 149.2,
+    "who": "Tom"
+  },
+  {
+    "date": "-11",
+    "what": "Weekly shop, Greenfield Market (record 079)",
+    "category": "Housing",
+    "amount": 131.4,
+    "who": "Mei"
+  },
+  {
+    "date": "2",
+    "what": "Rent (record 080)",
+    "category": "Groceries",
+    "amount": 1457.3,
+    "who": "Tom"
+  },
+  {
+    "date": "15",
+    "what": "Brunch with friends (record 081)",
+    "category": "Transport",
+    "amount": 72,
+    "who": "Mei"
+  },
+  {
+    "date": "28",
+    "what": "Weekly shop, Greenfield Market (record 082)",
+    "category": "Eating out",
+    "amount": 153.3,
+    "who": "Tom"
+  },
+  {
+    "date": "41",
+    "what": "Metro pass (record 083)",
+    "category": "Health",
+    "amount": 114.4,
+    "who": "Mei"
+  },
+  {
+    "date": "54",
+    "what": "Dentist check-up (record 084)",
+    "category": "Fun",
+    "amount": 107.1,
+    "who": "Tom"
+  },
+  {
+    "date": "-114",
+    "what": "Rent (record 085)",
+    "category": "Housing",
+    "amount": 1475.8,
+    "who": "Mei"
+  },
+  {
+    "date": "-101",
+    "what": "Weekly shop, Greenfield Market (record 086)",
+    "category": "Groceries",
+    "amount": 161.9,
+    "who": "Tom"
+  },
+  {
+    "date": "-88",
+    "what": "Metro pass (record 087)",
+    "category": "Transport",
+    "amount": 129.2,
+    "who": "Mei"
+  },
+  {
+    "date": "-75",
+    "what": "Dinner at Luigi's (record 088)",
+    "category": "Eating out",
+    "amount": 115.4,
+    "who": "Tom"
+  },
+  {
+    "date": "-62",
+    "what": "Pharmacy (record 089)",
+    "category": "Health",
+    "amount": 65.5,
+    "who": "Mei"
+  },
+  {
+    "date": "-49",
+    "what": "Weekly shop, Greenfield Market (record 090)",
+    "category": "Fun",
+    "amount": 185.5,
+    "who": "Tom"
+  },
+  {
+    "date": "-36",
+    "what": "Cinema and popcorn (record 091)",
+    "category": "Housing",
+    "amount": 90,
+    "who": "Mei"
+  },
+  {
+    "date": "-23",
+    "what": "Fuel (record 092)",
+    "category": "Groceries",
+    "amount": 106,
+    "who": "Tom"
+  },
+  {
+    "date": "-10",
+    "what": "Weekly shop, Greenfield Market (record 093)",
+    "category": "Transport",
+    "amount": 183.2,
+    "who": "Mei"
+  },
+  {
+    "date": "3",
+    "what": "Rent (record 094)",
+    "category": "Eating out",
+    "amount": 1509.1,
+    "who": "Tom"
+  },
+  {
+    "date": "16",
+    "what": "Brunch with friends (record 095)",
+    "category": "Health",
+    "amount": 123.8,
+    "who": "Mei"
+  },
+  {
+    "date": "29",
+    "what": "Weekly shop, Greenfield Market (record 096)",
+    "category": "Fun",
+    "amount": 205.1,
+    "who": "Tom"
+  }
+]

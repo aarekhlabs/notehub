@@ -1,0 +1,86 @@
+[
+  {
+    "client": "Harbor Coffee",
+    "contact": "Mina Park",
+    "email": "contact001@example.test",
+    "status": "Active",
+    "rate": 650
+  },
+  {
+    "client": "Northwind Clinic",
+    "contact": "Leo Grant",
+    "email": "contact002@example.test",
+    "status": "Proposal",
+    "rate": 725
+  },
+  {
+    "client": "Kite & Co",
+    "contact": "Nora Diaz",
+    "email": "contact003@example.test",
+    "status": "Finished",
+    "rate": 800
+  },
+  {
+    "client": "Bluebird Books",
+    "contact": "Omar Bell",
+    "email": "contact004@example.test",
+    "status": "Active",
+    "rate": 875
+  },
+  {
+    "client": "Juniper Studio",
+    "contact": "Mina Park",
+    "email": "contact005@example.test",
+    "status": "Proposal",
+    "rate": 950
+  },
+  {
+    "client": "Cedar Health",
+    "contact": "Leo Grant",
+    "email": "contact006@example.test",
+    "status": "Finished",
+    "rate": 650
+  },
+  {
+    "client": "Atlas Travel",
+    "contact": "Nora Diaz",
+    "email": "contact007@example.test",
+    "status": "Active",
+    "rate": 725
+  },
+  {
+    "client": "Mosaic Learning",
+    "contact": "Omar Bell",
+    "email": "contact008@example.test",
+    "status": "Proposal",
+    "rate": 800
+  },
+  {
+    "client": "BrightPath",
+    "contact": "Mina Park",
+    "email": "contact009@example.test",
+    "status": "Finished",
+    "rate": 875
+  },
+  {
+    "client": "Wildflower Books",
+    "contact": "Leo Grant",
+    "email": "contact010@example.test",
+    "status": "Active",
+    "rate": 950
+  },
+  {
+    "client": "Northstar Labs",
+    "contact": "Nora Diaz",
+    "email": "contact011@example.test",
+    "status": "Proposal",
+    "rate": 650
+  },
+  {
+    "client": "Common Ground",
+    "contact": "Omar Bell",
+    "email": "contact012@example.test",
+    "status": "Finished",
+    "rate": 725
+  }
+]

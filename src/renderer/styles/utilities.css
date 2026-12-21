@@ -1,0 +1,48 @@
+/* Utility classes: small single-purpose rules that replace repeated inline styles.
+   Each one is !important on purpose. The inline styles they replace always beat other rules, so these must too.
+   Load this file last. Name pattern: stack-N (a column with N px between items), mt-N / mb-N (margin), w-N (width). */
+
+.stack-6 {
+  display: grid !important;
+  gap: 6px !important;
+}
+.stack-8 {
+  display: grid !important;
+  gap: 8px !important;
+}
+.stack-10 {
+  display: grid !important;
+  gap: 10px !important;
+}
+.stack-12 {
+  display: grid !important;
+  gap: 12px !important;
+}
+
+.mt-6 {
+  margin-top: 6px !important;
+}
+.mt-16 {
+  margin-top: 16px !important;
+}
+.mb-8 {
+  margin-bottom: 8px !important;
+}
+
+.w-110 {
+  width: 110px !important;
+}
+.w-200 {
+  width: 200px !important;
+}
+.w-260 {
+  width: 260px !important;
+}
+
+.pointer {
+  cursor: pointer !important;
+}
+/* A path or folder name shown in a code box with a little more room than the default. */
+.code-pad {
+  padding: 6px 10px !important;
+}

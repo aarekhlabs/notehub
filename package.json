@@ -1,0 +1,189 @@
+{
+  "name": "notehub",
+  "productName": "Note Hub",
+  "version": "0.1.126",
+  "buildNumber": 126,
+  "description": "Local-first app to organize notes, tasks, links, documents and messages in one place.",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:editor": "node scripts/build-editor.js",
+    "build:excalidraw": "node scripts/build-excalidraw.js",
+    "build:diagrams": "node scripts/build-diagrams.js",
+    "build:floating": "node scripts/build-floating.js",
+    "build:dagre": "node scripts/build-dagre.js",
+    "build:xlsx": "node scripts/build-xlsx.js",
+    "build:mermaid-import": "node scripts/build-mermaid-import.js",
+    "build:fullcalendar": "node scripts/build-fullcalendar.js",
+    "build:codemirror": "node scripts/build-codemirror.js",
+    "build:tabulator": "node scripts/build-tabulator.js",
+    "prestart": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js",
+    "start": "electron .",
+    "test": "node --test test/",
+    "i18n": "node scripts/i18n-extract.js",
+    "test:e2e": "node e2e/template-install.js && node e2e/calendar.js && node e2e/codemirror.js && node e2e/tabulator.js && node e2e/charts.js && node e2e/forms.js && node e2e/rebuild-report.js && node e2e/checkboxes.js && node e2e/editor-blocks.js && node e2e/navigation.js && node e2e/general-list.js && node e2e/facets.js && node e2e/search.js && node e2e/plan-fixes.js && node e2e/sort-and-tasks.js && node e2e/milestones.js && node e2e/wiki-sections.js && node e2e/link-preview.js && node e2e/page-layout.js && node e2e/library-integrations.js && node e2e/source-diagrams.js && node e2e/ai-images.js && node e2e/ai-refinement.js && node e2e/ai-setup.js && node e2e/i18n.js && node e2e/spelling.js && node e2e/floating-ui.js && node e2e/whiteboard-images.js && node e2e/whiteboard-mermaid.js",
+    "vendor": "node scripts/vendor.js",
+    "licenses": "node scripts/licenses.js",
+    "bump-build": "node scripts/bump-build.js",
+    "postinstall": "node ./node_modules/@electron/rebuild/lib/cli.js -f -w better-sqlite3",
+    "predist": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js && node scripts/bump-build.js",
+    "dist": "electron-builder",
+    "prepack": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js && node scripts/bump-build.js",
+    "pack": "electron-builder --dir",
+    "predist:win": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js && node scripts/bump-build.js",
+    "dist:win": "electron-builder --win",
+    "predist:store": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js && node scripts/bump-build.js",
+    "dist:store": "electron-builder --win appx --x64",
+    "predist:mac": "node scripts/build-editor.js && node scripts/build-excalidraw.js && node scripts/build-diagrams.js && node scripts/build-mermaid-import.js && node scripts/build-xlsx.js && node scripts/build-floating.js && node scripts/build-dagre.js && node scripts/build-fullcalendar.js && node scripts/build-codemirror.js && node scripts/build-tabulator.js && node scripts/bump-build.js",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/lang-markdown": "6.5.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/language-data": "6.5.2",
+    "@codemirror/search": "6.7.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@dagrejs/dagre": "3.1.3",
+    "@excalidraw/excalidraw": "0.18.1",
+    "@excalidraw/mermaid-to-excalidraw": "3.2.0",
+    "@floating-ui/dom": "1.8.0",
+    "@hpcc-js/wasm-graphviz": "1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@plantuml/core": "^1.2026.9",
+    "@tiptap/core": "^3.35.0",
+    "@tiptap/extension-highlight": "^3.35.0",
+    "@tiptap/extension-image": "^3.35.0",
+    "@tiptap/extension-list": "^3.35.0",
+    "@tiptap/extension-subscript": "^3.35.0",
+    "@tiptap/extension-superscript": "^3.35.0",
+    "@tiptap/extension-table": "^3.35.0",
+    "@tiptap/extension-text-style": "^3.35.0",
+    "@tiptap/pm": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
+    "@tiptap/suggestion": "^3.35.0",
+    "ajv": "^8.20.0",
+    "better-sqlite3": "^13.2.0",
+    "bootstrap-icons": "1.13.2",
+    "bytefield-svg": "1.11.0",
+    "chart.js": "4.6.1",
+    "chokidar": "6.0.0",
+    "d3-dsv": "3.0.1",
+    "dompurify": "^3.5.0",
+    "exceljs": "4.4.0",
+    "frappe-gantt": "1.2.2",
+    "fullcalendar": "7.1.3",
+    "markdown-it": "15.0.3",
+    "mermaid": "12.2.0",
+    "nomnoml": "1.7.0",
+    "prosemirror-markdown": "^1.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "svgbob-wasm": "1.0.0",
+    "tabulator-tables": "6.7.1",
+    "vega": "6.4.0",
+    "vega-interpreter": "2.3.2",
+    "vega-lite": "6.5.0",
+    "wavedrom": "3.8.0",
+    "wunderbaum": "0.15.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "45.2.1",
+    "electron-builder": "26.18.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.64.1"
+  },
+  "overrides": {
+    "@electron/node-gyp": "10.2.0-electron.2",
+    "@excalidraw/excalidraw": {
+      "@excalidraw/mermaid-to-excalidraw": "3.2.0"
+    },
+    "nanoid@^3.0.0": "3.3.18",
+    "nanoid@^4.0.0": "5.1.16",
+    "katex": "0.19.1",
+    "lodash-es": "4.18.1",
+    "minimatch": "11.0.3",
+    "uuid": "11.1.1"
+  },
+  "build": {
+    "appId": "com.notehub.app",
+    "productName": "Note Hub",
+    "buildVersion": "126",
+    "copyright": "Copyright (c) 2026 AarekhLabs",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "templates/**/*",
+      "package.json",
+      "!src/renderer/vendor/turndown.js",
+      "!src/renderer/vendor/turndown-plugin-gfm.js",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "artifactName": "NoteHub-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": "Mrityunjaya Kumar (7RUFN3V72C)",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "appx": {
+      "identityName": "SET-FROM-PARTNER-CENTER",
+      "publisher": "CN=SET-FROM-PARTNER-CENTER",
+      "publisherDisplayName": "AarekhLabs",
+      "displayName": "Note Hub Desktop",
+      "applicationId": "NoteHub",
+      "backgroundColor": "transparent",
+      "showNameOnTiles": true,
+      "languages": [
+        "en-US"
+      ],
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0",
+      "artifactName": "NoteHub-${version}-${arch}.msix"
+    }
+  },
+  "allowScripts": {
+    "electron@45.2.1": true,
+    "better-sqlite3@13.2.0": true,
+    "esbuild@0.28.2": true,
+    "electron-winstaller": false
+  }
+}

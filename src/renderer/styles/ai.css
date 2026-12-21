@@ -1,0 +1,341 @@
+/* The AI assistant: the panel docked on the right under the top bar, and its parts.
+   The panel is as wide as --ai-w (set by dragging the bar on its left edge) and folds away with the button in the top bar. */
+
+.main-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.main-body > .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-panel {
+  display: none;
+  flex: none;
+  width: var(--ai-w, 400px);
+  min-width: 0;
+  flex-direction: column;
+  border-left: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+.main-body.ai-open > .ai-panel {
+  display: flex;
+}
+.ai-split {
+  display: none;
+  left: auto;
+  right: calc(var(--ai-w, 400px) - 4px);
+}
+.main-body.ai-open > .ai-split {
+  display: block;
+}
+body.wb-full .ai-panel,
+body.wb-full .ai-split {
+  display: none !important;
+}
+
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--border-color);
+}
+.ai-title {
+  min-width: 0;
+}
+.ai-title b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ai-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ai-notice {
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+}
+
+/* messages */
+.ai-msgs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+.ai-msg {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+.ai-msg.user .ai-text {
+  justify-self: end;
+  max-width: 92%;
+  padding: 8px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface-sunken);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-md {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ai-md > :first-child {
+  margin-top: 0;
+}
+.ai-md > :last-child {
+  margin-bottom: 0;
+}
+.ai-error {
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--danger-fill);
+  color: var(--danger-text);
+  font-size: 13px;
+}
+/* Settings > AI assistant while AI is off: in line with the section title, not inset like the chat panel's notice */
+.ai-notice.ai-off-notice {
+  padding: 0;
+}
+.ai-error.ai-choose {
+  background: var(--warning-fill);
+  color: var(--warning-text);
+}
+/* Settings > AI assistant: the three set-up steps, each ticked when done; the next one stands out */
+.ai-steps {
+  list-style: none;
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  display: grid;
+  gap: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.ai-steps li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--s3);
+  align-items: start;
+}
+.ai-step-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  color: var(--fg-muted);
+}
+.ai-steps li.done .ai-step-mark {
+  border-color: transparent;
+  background: var(--success-fill);
+  color: var(--success-text);
+}
+.ai-steps li.next .ai-step-mark {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.ai-steps li.done b {
+  color: var(--fg-muted);
+}
+.ai-foot {
+  display: flex;
+  gap: var(--s2);
+}
+.ai-working {
+  padding-left: 2px;
+}
+
+/* the steps the assistant took */
+.ai-acts {
+  display: grid;
+  gap: 4px;
+}
+.ai-act {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.ai-act-text {
+  flex: 1;
+  min-width: 140px;
+}
+.ai-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.ai-act.done .ai-dot {
+  background: var(--success-strong);
+}
+.ai-act.error .ai-dot,
+.ai-act.denied .ai-dot {
+  background: var(--danger-strong);
+}
+.ai-act.waiting {
+  border-color: var(--warning-border);
+  background: var(--warning-fill);
+}
+.ai-act.waiting .ai-dot {
+  background: var(--warning-strong);
+}
+
+/* empty state */
+.ai-empty {
+  display: grid;
+  gap: var(--s3);
+}
+.ai-prompts {
+  display: grid;
+  gap: 6px;
+}
+.ai-prompt {
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ai-prompt:hover {
+  background: var(--surface-hover);
+}
+
+/* message box */
+.ai-composer {
+  padding: var(--s3) var(--s4) var(--s4);
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: var(--s2);
+}
+.ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-chips:empty {
+  display: none;
+}
+.ai-chip {
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ai-chip:not(.on) {
+  background: transparent;
+  color: var(--foreground-muted);
+  text-decoration: line-through;
+}
+.ai-input {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 56px;
+  max-height: 240px;
+  font: inherit;
+  font-size: 14px;
+}
+.ai-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.ai-file-picker { display: none; }
+.ai-attachments, .ai-message-images { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.ai-attachments:empty { display: none; }
+.ai-attachment, .ai-message-image {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  max-width: 120px;
+  overflow-wrap: anywhere;
+}
+.ai-image-thumb {
+  width: 96px;
+  height: 72px;
+  object-fit: contain;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  background: var(--surface-sunken);
+}
+.ai-image-hint { font-size: 12px; }
+.ai-message-images { justify-content: flex-end; }
+
+/* activity list */
+.ai-activity {
+  display: grid;
+  gap: 6px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.ai-act-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* narrow windows: the panel covers the page instead of squeezing it */
+@media (max-width: 900px) {
+  .main-body.ai-open > .ai-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    max-width: 100%;
+    box-shadow: var(--shadow-float);
+  }
+  .main-body.ai-open > .ai-split {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-panel {
+    transition: none;
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "id": "graduate-research",
+  "name": "Graduate research",
+  "domain": "Research and study",
+  "description": "A master's student writing a thesis on remote work and well-being: a wiki for the thesis, a reading list table, literature notes, experiment tasks and a writing schedule. Wiki and tables are on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "wikiEnabled": true,
+    "tablesEnabled": true,
+    "projectsEnabled": false,
+    "whiteboardsEnabled": true
+  },
+  "people": [
+    {
+      "name": "Prof. Helen Marsh"
+    },
+    {
+      "name": "Ines Alvarez"
+    }
+  ],
+  "lists": [
+    "Thesis/Writing",
+    "Thesis/Survey",
+    "Coursework",
+    "Admin"
+  ],
+  "tables": [
+    {
+      "name": "Reading list",
+      "list": "Thesis/Writing",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "key": "authors",
+          "label": "Authors",
+          "type": "text"
+        },
+        {
+          "key": "year",
+          "label": "Year",
+          "type": "number"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "choice",
+          "options": [
+            "To read",
+            "Reading",
+            "Read",
+            "Cited"
+          ]
+        },
+        {
+          "key": "rating",
+          "label": "Relevance",
+          "type": "rating",
+          "max": 5
+        }
+      ],
+      "rowsFile": "datasets/reading-list.json"
+    }
+  ],
+  "wikis": {
+    "Thesis": [
+      {
+        "path": "Overview",
+        "text": "# Thesis overview\n\n**Working title:** Remote work and well-being: what changes when people choose where they work.\n\n**Supervisor:** Prof. Helen Marsh. **Deadline:** submit in June.\n\n## Research questions\n1. How does the choice of workplace relate to reported well-being?\n2. What role does manager support play?\n\nSee [[Methods]] and [[Chapter plan]]."
+      },
+      {
+        "path": "Methods",
+        "text": "# Methods\n\nOnline survey of about 200 knowledge workers, 28 questions, plus eight interviews.\n\n## Analysis\nRegression on the well-being score with workplace choice and manager support as predictors. Interviews are coded in two passes."
+      },
+      {
+        "path": "Chapter plan",
+        "text": "# Chapter plan\n\n| Chapter | Words | Status |\n| --- | --- | --- |\n| 1 Introduction | 3,000 | Drafted |\n| 2 Literature | 6,000 | In progress |\n| 3 Methods | 3,500 | Outline |\n| 4 Results | 6,000 | Waiting for data |\n| 5 Discussion | 4,500 | Not started |"
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "task",
+      "title": "Finish the literature review draft",
+      "list": "Thesis/Writing",
+      "due": 8,
+      "start": -10,
+      "checklist": [
+        "Group the sources by theme",
+        "Write the synthesis",
+        "Check the citations"
+      ],
+      "people": [
+        "Prof. Helen Marsh"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Pilot the survey with five people",
+      "list": "Thesis/Survey",
+      "due": 4,
+      "checklist": [
+        "Send the link",
+        "Collect timing and feedback",
+        "Fix unclear questions"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Submit ethics amendment",
+      "list": "Admin",
+      "due": 2,
+      "people": [
+        "Ines Alvarez"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Schedule the first interviews",
+      "list": "Thesis/Survey",
+      "due": 11
+    },
+    {
+      "type": "task",
+      "title": "Statistics assignment: regression",
+      "list": "Coursework",
+      "due": 6
+    },
+    {
+      "type": "note",
+      "title": "Supervision meeting with Prof. Marsh",
+      "list": "Thesis/Writing",
+      "people": [
+        "Prof. Helen Marsh"
+      ],
+      "body": "## Agenda\n- Literature review draft\n- Survey pilot results\n- Interview schedule\n\n## Action items\n- [ ] Send the draft two days before\n- [ ] Bring the pilot timing data",
+      "fields": {
+        "Meeting date": 5
+      }
+    },
+    {
+      "type": "note",
+      "title": "Notes: Hartmann and Lee (2023) meta-analysis",
+      "list": "Thesis/Writing",
+      "tags": [
+        "literature"
+      ],
+      "body": "# Hartmann and Lee, 2023\n\n**Main finding:** small positive effect of remote work on well-being, strongest when people choose it.\n\n**Useful for:** my first research question and the framing in chapter 2.\n\n> Autonomy over where to work mattered more than the amount of remote time."
+    },
+    {
+      "type": "note",
+      "title": "Notes: Ortiz and Weber (2022) on belonging",
+      "list": "Thesis/Writing",
+      "tags": [
+        "literature"
+      ],
+      "body": "# Ortiz and Weber, 2022\n\nHybrid teams report lower belonging when office days differ between teammates.\n\n**Idea:** add a survey question about shared office days."
+    },
+    {
+      "type": "note",
+      "title": "Writing schedule",
+      "list": "Thesis/Writing",
+      "body": "# Writing schedule\n\n- Mon, Wed: 2 hours of writing before lectures\n- Fri: read one paper and write notes\n- Sunday evening: plan the week"
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Admin",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: Reading list\nrows: 8\n```\n\n```form\ntable: Reading list\n```\n\n## Reference files\n{{doc:protocol}}\n{{doc:codebook}}\n{{doc:interview}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "protocol",
+        "codebook",
+        "interview"
+      ]
+    }
+  ],
+  "revision": 3,
+  "documents": [
+    {
+      "key": "protocol",
+      "file": "documents/research-protocol.md",
+      "title": "Research protocol",
+      "list": "Thesis/Survey",
+      "folder": "Reference"
+    },
+    {
+      "key": "codebook",
+      "file": "documents/survey-codebook.csv",
+      "title": "Survey codebook.csv",
+      "list": "Thesis/Survey",
+      "folder": "Data exports"
+    },
+    {
+      "key": "interview",
+      "file": "documents/interview-guide.txt",
+      "title": "Interview guide.txt",
+      "list": "Thesis/Writing",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Research map",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Admin",
+      "file": "drawings/graduate-research-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Research map workflow",
+      "file": "drawings/graduate-research-diagram.excalidraw"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Meeting date",
+      "kind": "date",
+      "targets": [
+        "note"
+      ]
+    }
+  ]
+}

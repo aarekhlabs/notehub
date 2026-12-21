@@ -1,0 +1,114 @@
+/* Document page: the preview on the left, the file details on the right.
+   - A bar between them resizes the details (--doc-info-w). The round button on that bar folds the details away; they
+     leave a thin rail on the right with the same button to bring them back, as the sidebar and the side panels do.
+   - A bar under the preview sets the preview's height (--pv-h, switched on by the class "sized").
+   Loaded after app.css so these rules replace the older .docbox layout there. */
+
+.docbox {
+  /* The details column never takes more than 45% of the row, so the preview always keeps most of it. */
+  --info-w: min(var(--doc-info-w, 300px), 45%);
+  --doc-gap: 32px;
+  --rail-w: 36px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--info-w);
+  column-gap: var(--doc-gap);
+  align-items: start;
+}
+.docbox.info-collapsed {
+  grid-template-columns: minmax(0, 1fr) var(--rail-w);
+  column-gap: 8px;
+}
+.doc-main {
+  min-width: 0;
+}
+.doc-info {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.doc-rail {
+  display: none;
+}
+.docbox.info-collapsed > .doc-rail {
+  display: block;
+  align-self: stretch;
+  min-height: 100%;
+  border-left: 1px solid var(--border-strong);
+}
+.docbox.info-collapsed > .doc-info,
+.docbox.info-collapsed > .doc-splitter {
+  display: none;
+}
+
+/* The bar between the preview and the details is centred in the gap between them, so the space is the same on both sides. */
+.docbox > .doc-splitter {
+  right: calc(var(--info-w) + var(--doc-gap) / 2 - 4px);
+  left: auto;
+}
+/* The button sits on that bar while the details are open, and in the rail once they are folded. */
+.edge-toggle.doc-toggle {
+  top: 8px;
+  right: calc(var(--info-w) + var(--doc-gap) / 2 - 14px);
+}
+.docbox.info-collapsed > .doc-toggle {
+  right: calc((var(--rail-w) - 28px) / 2);
+}
+/* Folding sends the details to the right, so the arrow points right until they are folded. */
+.edge-toggle.doc-toggle svg {
+  transform: rotate(180deg);
+}
+.edge-toggle.doc-toggle.collapsed svg {
+  transform: none;
+}
+
+/* The bar under the preview. */
+.row-splitter {
+  height: 10px;
+  margin-top: 2px;
+  cursor: row-resize;
+  touch-action: none;
+  border-radius: 4px;
+  background: linear-gradient(
+    transparent 4px,
+    var(--border-strong) 4px,
+    var(--border-strong) 6px,
+    transparent 6px
+  );
+  opacity: 0.45;
+}
+.row-splitter:hover,
+.row-splitter.drag {
+  opacity: 1;
+}
+body.resizing-row {
+  cursor: row-resize;
+  user-select: none;
+}
+
+/* Once the height has been set, the preview and whatever it shows stay inside it. */
+.docbox.sized .preview {
+  height: var(--pv-h);
+  min-height: 0;
+}
+.docbox.sized .preview img,
+.docbox.sized .fp-img,
+.docbox.sized .fp-pages,
+.docbox.sized .fp-doc,
+.docbox.sized .fp-text,
+.docbox.sized .fp-media {
+  max-height: calc(var(--pv-h) - 80px);
+}
+
+@container detail (max-width: 680px) {
+  .docbox,
+  .docbox.info-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docbox > .doc-splitter,
+  .docbox > .doc-toggle,
+  .docbox > .doc-rail {
+    display: none;
+  }
+}

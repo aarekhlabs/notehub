@@ -1,0 +1,538 @@
+/* Charts: the chart builder in a table's Charts tab (chartBuilder.js), the calculated-field dialog (chartCalc.js) and
+   chart tables and scorecards (chartView.js), in the table page and in note embeds. Dimensions use --chart-3, metrics
+   --chart-2 and calculated fields --chart-1, the theme's chart colors. */
+
+/* The Charts tab: the list of charts, then the builder. Both follow the width they get (the item page can be narrow
+   beside the list and side panels), not the window's, so they use container queries. */
+.tbl-charts {
+  container-type: inline-size;
+}
+.tbl-charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+}
+.tbl-chlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-content: start;
+}
+.tbl-chitem {
+  display: grid;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: 7px 10px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--foreground);
+}
+.tbl-chitem.on {
+  border-color: var(--foreground);
+  background: var(--surface-sunken);
+}
+.tbl-chitem:hover {
+  background: var(--surface-hover);
+}
+@container (min-width: 1000px) {
+  .tbl-charts-grid {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+    gap: var(--s4);
+  }
+  .tbl-chlist {
+    display: grid;
+  }
+}
+.tbl-chtypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tbl-chtypes button {
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--foreground-muted);
+}
+.tbl-chtypes button.on {
+  background: var(--action);
+  color: var(--action-fg);
+  border-color: var(--action);
+}
+
+/* The builder: the chart, then Setup and Fields side by side under it; three columns when there is room. */
+.chb {
+  container-type: inline-size;
+  min-width: 0;
+}
+.chb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+}
+@container (min-width: 560px) {
+  .chb-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 220px);
+  }
+  .chb-main {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 1100px) {
+  .chb-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px) minmax(180px, 220px);
+    gap: var(--s4);
+  }
+  .chb-main {
+    grid-column: auto;
+  }
+  .chb-panel-body {
+    max-height: 70vh;
+    overflow: auto;
+  }
+  .chb-fields {
+    max-height: 80vh;
+    overflow: auto;
+  }
+}
+.chb-main {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+.chb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.chb-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: calc(var(--ui-fs, 14px) + 2px);
+}
+.chb-view {
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 120px;
+}
+.chb-view > .empty {
+  padding: var(--s6) var(--s4);
+}
+.chart-canvas {
+  position: relative;
+  width: 100%;
+}
+.chart-offscreen {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 960px;
+  height: 540px;
+}
+
+/* Setup and Style */
+.chb-panel {
+  display: grid;
+  gap: var(--s2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--s3);
+  min-width: 0;
+}
+.chb-tabs {
+  display: flex;
+  gap: var(--s1);
+  border-bottom: 1px solid var(--border-color);
+}
+.chb-tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: var(--s1) var(--s3);
+  font: inherit;
+  color: var(--foreground-muted);
+  cursor: pointer;
+}
+.chb-tab.on {
+  color: var(--foreground);
+  border-bottom-color: var(--foreground);
+  font-weight: 600;
+}
+.chb-panel-body {
+  display: grid;
+  gap: var(--s3);
+  padding-right: var(--s1);
+}
+.chb-panel-body .field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.chb-panel-body .row.wrap > .field {
+  flex: 1 1 100px;
+}
+.chb-panel-body input[type='text'],
+.chb-panel-body select {
+  width: 100%;
+}
+.chb-slot {
+  display: grid;
+  gap: var(--s1);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--r-md);
+  padding: var(--s2);
+}
+.chb-slot.over {
+  border-color: var(--foreground);
+  background: var(--surface-sunken);
+}
+.chb-slot-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-weight: 600;
+}
+.chb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+}
+.chb-metric {
+  display: grid;
+  gap: var(--s1);
+}
+.chb-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+}
+.chb-item.unused {
+  opacity: 1;
+  color: var(--foreground-muted);
+  text-decoration: line-through;
+}
+.chb-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--chart-3);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 3px var(--s2);
+  font: inherit;
+  cursor: pointer;
+}
+.chb-pick.metric {
+  border-left-color: var(--chart-2);
+}
+.chb-pick.bad,
+.chb-chip.bad {
+  border-color: var(--danger-500);
+}
+.chb-pick:hover,
+.chb-chip:hover {
+  background: var(--surface-hover);
+}
+.chb-small {
+  flex: 0 1 auto;
+  max-width: 130px;
+}
+.chb-tag {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+.chb-x {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--foreground-muted);
+  cursor: pointer;
+}
+.chb-x:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+.chb-x svg {
+  width: 14px;
+  height: 14px;
+}
+.chb-add {
+  justify-self: start;
+  border: 0;
+  background: none;
+  color: var(--foreground-muted);
+  padding: 2px 0;
+  font: inherit;
+  cursor: pointer;
+}
+.chb-add:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.chb-more {
+  padding-left: var(--s2);
+}
+.chb-more > summary {
+  cursor: pointer;
+  color: var(--foreground-muted);
+  font-size: 12px;
+}
+.chb-more[open] {
+  display: grid;
+  gap: var(--s2);
+  padding-bottom: var(--s2);
+}
+.chb-group {
+  display: grid;
+  gap: var(--s2);
+}
+.chb-check {
+  align-items: center;
+}
+.chb-colors {
+  display: grid;
+  gap: var(--s1);
+}
+.chb-color {
+  align-items: center;
+  min-width: 0;
+}
+.chb-color input[type='color'] {
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-sm);
+  background: none;
+}
+.chb-color span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The field list */
+.chb-fields {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  padding: var(--s3);
+  min-width: 0;
+}
+.chb-fields-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.chb-search {
+  width: 100%;
+}
+.chb-fields-title {
+  margin-top: var(--s1);
+}
+.chb-chips {
+  display: grid;
+  gap: 4px;
+}
+.chb-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--chart-3);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 3px var(--s2);
+  font: inherit;
+  cursor: grab;
+  min-width: 0;
+}
+.chb-chip.metric {
+  border-left-color: var(--chart-2);
+}
+.chb-chip-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chb-fx {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 0 4px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--chart-1) 22%, transparent);
+  color: var(--foreground);
+}
+
+/* Calculated-field dialog */
+.chc {
+  display: grid;
+  gap: var(--s3);
+}
+.chc .field {
+  display: grid;
+  gap: 3px;
+}
+.chc input[type='text'],
+.chc-formula {
+  width: 100%;
+}
+.chc-formula {
+  font-family: var(--mono);
+  resize: vertical;
+}
+.chc-tools {
+  align-items: center;
+}
+.chc-status {
+  font-size: 13px;
+  color: var(--foreground-muted);
+  min-height: 1.4em;
+}
+.chc-status.bad {
+  color: var(--danger-600, var(--danger-500));
+}
+.chc-status.ok {
+  color: var(--foreground);
+}
+.chc-help {
+  display: grid;
+  gap: 2px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  padding: var(--s1);
+}
+.chc-fn {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: var(--s2);
+  text-align: left;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--foreground);
+  padding: 3px var(--s2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.chc-fn:hover {
+  background: var(--surface-hover);
+}
+.chc-fn code {
+  font-family: var(--mono);
+}
+.chc-fn span {
+  color: var(--foreground-muted);
+}
+
+/* Chart tables and scorecards */
+.chv-title {
+  font-weight: 700;
+  font-size: calc(var(--ui-fs, 14px) + 2px);
+  text-align: center;
+  padding: var(--s3) var(--s3) 0;
+}
+.chv-table-wrap {
+  overflow: auto;
+  max-height: 560px;
+}
+.chv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.chv-table th,
+.chv-table td {
+  padding: 6px var(--s3);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+.chv-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-sunken);
+  font-weight: 600;
+}
+.chv-table .num {
+  text-align: right;
+}
+.chv-table tfoot th,
+.chv-table tfoot td {
+  font-weight: 600;
+  border-top: 1px solid var(--border-strong);
+}
+.chv-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--s3);
+  padding: var(--s3);
+}
+.chv-tile {
+  display: grid;
+  gap: var(--s1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+}
+.chv-tile-label {
+  color: var(--foreground-muted);
+}
+.chv-tile-value {
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chart blocks in notes */
+.de-chart.fit {
+  max-width: 720px;
+}
+.de-chart.\31 00\% {
+  width: 100%;
+}
+.de-chart.\35 0\% {
+  width: 50%;
+}
+.de-chart.original {
+  width: 720px;
+  max-width: none;
+  overflow: auto;
+}

@@ -1,0 +1,578 @@
+[
+  {
+    "number": "2026-014",
+    "client": "Bluebird Books",
+    "issued": "-75",
+    "due": "-45",
+    "amount": 3900,
+    "status": "Paid"
+  },
+  {
+    "number": "2026-015",
+    "client": "Harbor Coffee",
+    "issued": "-52",
+    "due": "-22",
+    "amount": 5760,
+    "status": "Paid"
+  },
+  {
+    "number": "2026-016",
+    "client": "Northwind Clinic",
+    "issued": "-40",
+    "due": "-10",
+    "amount": 4680,
+    "status": "Paid"
+  },
+  {
+    "number": "2026-017",
+    "client": "Harbor Coffee",
+    "issued": "-24",
+    "due": "+6",
+    "amount": 2880,
+    "status": "Sent"
+  },
+  {
+    "number": "2026-018",
+    "client": "Northwind Clinic",
+    "issued": "-18",
+    "due": "-3",
+    "amount": 3120,
+    "status": "Overdue"
+  },
+  {
+    "number": "2026-019",
+    "client": "Harbor Coffee",
+    "issued": "-3",
+    "due": "+27",
+    "amount": 4320,
+    "status": "Sent"
+  },
+  {
+    "number": "2026-020",
+    "client": "Northwind Clinic",
+    "issued": "+2",
+    "due": "+32",
+    "amount": 3900,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-008",
+    "client": "Mosaic Learning",
+    "issued": "-29",
+    "due": "-29",
+    "amount": 3925.9,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-009",
+    "client": "BrightPath",
+    "issued": "-16",
+    "due": "-16",
+    "amount": 5789.6,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-010",
+    "client": "Wildflower Books",
+    "issued": "-3",
+    "due": "-3",
+    "amount": 4713.3,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-011",
+    "client": "Northstar Labs",
+    "issued": "10",
+    "due": "10",
+    "amount": 2917,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-012",
+    "client": "Common Ground",
+    "issued": "23",
+    "due": "23",
+    "amount": 3160.7,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-013",
+    "client": "Harbor Coffee",
+    "issued": "36",
+    "due": "36",
+    "amount": 4364.4,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-014",
+    "client": "Northwind Clinic",
+    "issued": "49",
+    "due": "49",
+    "amount": 3948.1,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-015",
+    "client": "Kite & Co",
+    "issued": "-119",
+    "due": "-119",
+    "amount": 3951.8,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-016",
+    "client": "Bluebird Books",
+    "issued": "-106",
+    "due": "-106",
+    "amount": 5815.5,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-017",
+    "client": "Juniper Studio",
+    "issued": "-93",
+    "due": "-93",
+    "amount": 4739.2,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-018",
+    "client": "Cedar Health",
+    "issued": "-80",
+    "due": "-80",
+    "amount": 2942.9,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-019",
+    "client": "Atlas Travel",
+    "issued": "-67",
+    "due": "-67",
+    "amount": 3186.6,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-020",
+    "client": "Mosaic Learning",
+    "issued": "-54",
+    "due": "-54",
+    "amount": 4390.3,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-021",
+    "client": "BrightPath",
+    "issued": "-41",
+    "due": "-41",
+    "amount": 3974,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-022",
+    "client": "Wildflower Books",
+    "issued": "-28",
+    "due": "-28",
+    "amount": 3977.7,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-023",
+    "client": "Northstar Labs",
+    "issued": "-15",
+    "due": "-15",
+    "amount": 5841.4,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-024",
+    "client": "Common Ground",
+    "issued": "-2",
+    "due": "-2",
+    "amount": 4765.1,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-025",
+    "client": "Harbor Coffee",
+    "issued": "11",
+    "due": "11",
+    "amount": 2968.8,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-026",
+    "client": "Northwind Clinic",
+    "issued": "24",
+    "due": "24",
+    "amount": 3212.5,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-027",
+    "client": "Kite & Co",
+    "issued": "37",
+    "due": "37",
+    "amount": 4321.2,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-028",
+    "client": "Bluebird Books",
+    "issued": "50",
+    "due": "50",
+    "amount": 3904.9,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-029",
+    "client": "Juniper Studio",
+    "issued": "-118",
+    "due": "-118",
+    "amount": 3908.6,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-030",
+    "client": "Cedar Health",
+    "issued": "-105",
+    "due": "-105",
+    "amount": 5772.3,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-031",
+    "client": "Atlas Travel",
+    "issued": "-92",
+    "due": "-92",
+    "amount": 4696,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-032",
+    "client": "Mosaic Learning",
+    "issued": "-79",
+    "due": "-79",
+    "amount": 2899.7,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-033",
+    "client": "BrightPath",
+    "issued": "-66",
+    "due": "-66",
+    "amount": 3143.4,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-034",
+    "client": "Wildflower Books",
+    "issued": "-53",
+    "due": "-53",
+    "amount": 4347.1,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-035",
+    "client": "Northstar Labs",
+    "issued": "-40",
+    "due": "-40",
+    "amount": 3930.8,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-036",
+    "client": "Common Ground",
+    "issued": "-27",
+    "due": "-27",
+    "amount": 3934.5,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-037",
+    "client": "Harbor Coffee",
+    "issued": "-14",
+    "due": "-14",
+    "amount": 5798.2,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-038",
+    "client": "Northwind Clinic",
+    "issued": "-1",
+    "due": "-1",
+    "amount": 4721.9,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-039",
+    "client": "Kite & Co",
+    "issued": "12",
+    "due": "12",
+    "amount": 2925.6,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-040",
+    "client": "Bluebird Books",
+    "issued": "25",
+    "due": "25",
+    "amount": 3169.3,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-041",
+    "client": "Juniper Studio",
+    "issued": "38",
+    "due": "38",
+    "amount": 4373,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-042",
+    "client": "Cedar Health",
+    "issued": "51",
+    "due": "51",
+    "amount": 3956.7,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-043",
+    "client": "Atlas Travel",
+    "issued": "-117",
+    "due": "-117",
+    "amount": 3960.4,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-044",
+    "client": "Mosaic Learning",
+    "issued": "-104",
+    "due": "-104",
+    "amount": 5824.1,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-045",
+    "client": "BrightPath",
+    "issued": "-91",
+    "due": "-91",
+    "amount": 4747.8,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-046",
+    "client": "Wildflower Books",
+    "issued": "-78",
+    "due": "-78",
+    "amount": 2951.5,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-047",
+    "client": "Northstar Labs",
+    "issued": "-65",
+    "due": "-65",
+    "amount": 3195.2,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-048",
+    "client": "Common Ground",
+    "issued": "-52",
+    "due": "-52",
+    "amount": 4398.9,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-049",
+    "client": "Harbor Coffee",
+    "issued": "-39",
+    "due": "-39",
+    "amount": 3982.6,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-050",
+    "client": "Northwind Clinic",
+    "issued": "-26",
+    "due": "-26",
+    "amount": 3986.3,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-051",
+    "client": "Kite & Co",
+    "issued": "-13",
+    "due": "-13",
+    "amount": 5850,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-052",
+    "client": "Bluebird Books",
+    "issued": "0",
+    "due": "0",
+    "amount": 4773.7,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-053",
+    "client": "Juniper Studio",
+    "issued": "13",
+    "due": "13",
+    "amount": 2882.4,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-054",
+    "client": "Cedar Health",
+    "issued": "26",
+    "due": "26",
+    "amount": 3126.1,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-055",
+    "client": "Atlas Travel",
+    "issued": "39",
+    "due": "39",
+    "amount": 4329.8,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-056",
+    "client": "Mosaic Learning",
+    "issued": "52",
+    "due": "52",
+    "amount": 3913.5,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-057",
+    "client": "BrightPath",
+    "issued": "-116",
+    "due": "-116",
+    "amount": 3917.2,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-058",
+    "client": "Wildflower Books",
+    "issued": "-103",
+    "due": "-103",
+    "amount": 5780.9,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-059",
+    "client": "Northstar Labs",
+    "issued": "-90",
+    "due": "-90",
+    "amount": 4704.6,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-060",
+    "client": "Common Ground",
+    "issued": "-77",
+    "due": "-77",
+    "amount": 2908.3,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-061",
+    "client": "Harbor Coffee",
+    "issued": "-64",
+    "due": "-64",
+    "amount": 3152,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-062",
+    "client": "Northwind Clinic",
+    "issued": "-51",
+    "due": "-51",
+    "amount": 4355.7,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-063",
+    "client": "Kite & Co",
+    "issued": "-38",
+    "due": "-38",
+    "amount": 3939.4,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-064",
+    "client": "Bluebird Books",
+    "issued": "-25",
+    "due": "-25",
+    "amount": 3943.1,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-065",
+    "client": "Juniper Studio",
+    "issued": "-12",
+    "due": "-12",
+    "amount": 5806.8,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-066",
+    "client": "Cedar Health",
+    "issued": "1",
+    "due": "1",
+    "amount": 4730.5,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-067",
+    "client": "Atlas Travel",
+    "issued": "14",
+    "due": "14",
+    "amount": 2934.2,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-068",
+    "client": "Mosaic Learning",
+    "issued": "27",
+    "due": "27",
+    "amount": 3177.9,
+    "status": "Overdue"
+  },
+  {
+    "number": "INV-2026-069",
+    "client": "BrightPath",
+    "issued": "40",
+    "due": "40",
+    "amount": 4381.6,
+    "status": "Draft"
+  },
+  {
+    "number": "INV-2026-070",
+    "client": "Wildflower Books",
+    "issued": "53",
+    "due": "53",
+    "amount": 3965.3,
+    "status": "Sent"
+  },
+  {
+    "number": "INV-2026-071",
+    "client": "Northstar Labs",
+    "issued": "-115",
+    "due": "-115",
+    "amount": 3969,
+    "status": "Paid"
+  },
+  {
+    "number": "INV-2026-072",
+    "client": "Common Ground",
+    "issued": "-102",
+    "due": "-102",
+    "amount": 5832.7,
+    "status": "Overdue"
+  }
+]

@@ -1,0 +1,436 @@
+{
+  "format": 1,
+  "id": "product-launch",
+  "name": "Product launch",
+  "domain": "Project management",
+  "description": "A product manager planning the launch of a mobile app: five phases on a Gantt chart, tasks that block each other, meeting notes with action items and a launch brief. Project management and whiteboards are on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "projectsEnabled": true,
+    "whiteboardsEnabled": true,
+    "wikiEnabled": false,
+    "tablesEnabled": true
+  },
+  "ganttRoot": "Mobile app launch",
+  "people": [
+    {
+      "name": "Priya Nair"
+    },
+    {
+      "name": "Marcus Cole"
+    },
+    {
+      "name": "Elena Rossi"
+    },
+    {
+      "name": "Sam Okafor"
+    }
+  ],
+  "lists": [
+    "Mobile app launch/1 Discovery",
+    "Mobile app launch/2 Design",
+    "Mobile app launch/3 Build",
+    "Mobile app launch/4 Test",
+    "Mobile app launch/5 Launch",
+    "Meetings",
+    "Notes"
+  ],
+  "images": {
+    "roadmap": {
+      "title": "Launch roadmap, five phases",
+      "file": "images/roadmap.svg"
+    }
+  },
+  "items": [
+    {
+      "type": "note",
+      "title": "Launch brief",
+      "list": "Notes",
+      "tags": [
+        "launch"
+      ],
+      "people": [
+        "Priya Nair"
+      ],
+      "images": [
+        "roadmap"
+      ],
+      "body": "# Launch brief\n\nThe Harbor app lets customers book and pay for a visit from their phone. We launch on both stores in week 14.\n\n{{img:roadmap}}\n\n## Goals\n- 5,000 installs in the first month\n- Booking completes in under 90 seconds\n- Crash-free sessions above 99.5%\n\n## Who does what\n- Priya: scope, schedule, store listings\n- Marcus: build and release\n- Elena: design\n- Sam: testing"
+    },
+    {
+      "k": "int",
+      "type": "task",
+      "title": "Interview ten customers about booking",
+      "list": "Mobile app launch/1 Discovery",
+      "start": -21,
+      "due": -12,
+      "done": true,
+      "people": [
+        "Priya Nair"
+      ],
+      "checklist": [
+        "Recruit participants",
+        "Write the script",
+        "Run the calls",
+        "Summarise findings"
+      ]
+    },
+    {
+      "k": "scope",
+      "type": "task",
+      "title": "Agree the scope of version 1",
+      "list": "Mobile app launch/1 Discovery",
+      "start": -12,
+      "due": -7,
+      "done": true,
+      "people": [
+        "Priya Nair"
+      ],
+      "blockedBy": [
+        "int"
+      ]
+    },
+    {
+      "k": "wire",
+      "type": "task",
+      "title": "Wireframes for booking and payment",
+      "list": "Mobile app launch/2 Design",
+      "start": -7,
+      "due": 2,
+      "people": [
+        "Elena Rossi"
+      ],
+      "blockedBy": [
+        "scope"
+      ],
+      "checklist": [
+        "Booking flow",
+        "Payment flow",
+        "Empty and error states"
+      ]
+    },
+    {
+      "k": "ui",
+      "type": "task",
+      "title": "Visual design and design system",
+      "list": "Mobile app launch/2 Design",
+      "start": 2,
+      "due": 12,
+      "people": [
+        "Elena Rossi"
+      ],
+      "blockedBy": [
+        "wire"
+      ]
+    },
+    {
+      "k": "api",
+      "type": "task",
+      "title": "Booking API and payments integration",
+      "list": "Mobile app launch/3 Build",
+      "start": 0,
+      "due": 20,
+      "people": [
+        "Marcus Cole"
+      ],
+      "blockedBy": [
+        "scope"
+      ],
+      "checklist": [
+        "Availability endpoint",
+        "Payment provider sandbox",
+        "Webhooks"
+      ]
+    },
+    {
+      "k": "app",
+      "type": "task",
+      "title": "Build the app screens",
+      "list": "Mobile app launch/3 Build",
+      "start": 12,
+      "due": 34,
+      "people": [
+        "Marcus Cole"
+      ],
+      "blockedBy": [
+        "ui",
+        "api"
+      ]
+    },
+    {
+      "k": "plan",
+      "type": "task",
+      "title": "Write the test plan",
+      "list": "Mobile app launch/4 Test",
+      "start": 14,
+      "due": 24,
+      "people": [
+        "Sam Okafor"
+      ],
+      "blockedBy": [
+        "wire"
+      ]
+    },
+    {
+      "k": "test",
+      "type": "task",
+      "title": "Test on ten devices",
+      "list": "Mobile app launch/4 Test",
+      "start": 34,
+      "due": 44,
+      "people": [
+        "Sam Okafor"
+      ],
+      "blockedBy": [
+        "app",
+        "plan"
+      ],
+      "checklist": [
+        "iOS 17 and 18",
+        "Android 13 to 15",
+        "Slow network"
+      ]
+    },
+    {
+      "k": "store",
+      "type": "task",
+      "title": "Prepare store listings and screenshots",
+      "list": "Mobile app launch/5 Launch",
+      "start": 30,
+      "due": 42,
+      "people": [
+        "Priya Nair"
+      ],
+      "blockedBy": [
+        "ui"
+      ]
+    },
+    {
+      "k": "rel",
+      "type": "task",
+      "title": "Submit to both stores",
+      "list": "Mobile app launch/5 Launch",
+      "start": 44,
+      "due": 48,
+      "people": [
+        "Marcus Cole"
+      ],
+      "blockedBy": [
+        "test",
+        "store"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Launch announcement to customers",
+      "list": "Mobile app launch/5 Launch",
+      "start": 50,
+      "due": 52,
+      "people": [
+        "Priya Nair"
+      ],
+      "blockedBy": [
+        "rel"
+      ]
+    },
+    {
+      "type": "note",
+      "title": "Weekly launch sync",
+      "list": "Meetings",
+      "tags": [
+        "launch"
+      ],
+      "people": [
+        "Priya Nair",
+        "Marcus Cole",
+        "Elena Rossi",
+        "Sam Okafor"
+      ],
+      "body": "## Agenda\n- Status by phase\n- Payment provider risk\n- Device list for testing\n\n## Notes\nPayment sandbox access arrives Thursday. Elena shares the first wireframes on Friday.\n\n## Action items\n- [ ] Marcus: confirm sandbox access with the provider\n- [ ] Sam: share the device list\n- [ ] Priya: book the store review slot",
+      "fields": {
+        "Meeting date": 1
+      }
+    },
+    {
+      "type": "note",
+      "title": "Design review: booking flow",
+      "list": "Meetings",
+      "people": [
+        "Priya Nair",
+        "Elena Rossi"
+      ],
+      "body": "## Agenda\n- Walk through the booking wireframes\n\n## Action items\n- [ ] Elena: add the empty and error states",
+      "fields": {
+        "Meeting date": 3
+      }
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Notes",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: QA test runs\nrows: 8\n```\n\n```form\ntable: QA test runs\n```\n\n```chart\ntable: QA test runs\nchart: Runs by result\nsize: fit\n```\n\n## Reference files\n{{doc:brief}}\n{{doc:matrix}}\n{{doc:releasePdf}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "brief",
+        "matrix",
+        "releasePdf"
+      ]
+    }
+  ],
+  "revision": 5,
+  "tables": [
+    {
+      "name": "QA test runs",
+      "list": "Mobile app launch/4 Test",
+      "fields": [
+        {
+          "key": "caseId",
+          "label": "Case",
+          "type": "text"
+        },
+        {
+          "key": "scenario",
+          "label": "Scenario",
+          "type": "longtext"
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "type": "choice",
+          "options": [
+            "iOS",
+            "Android",
+            "Web"
+          ]
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "type": "choice",
+          "options": [
+            "Passed",
+            "Failed",
+            "Blocked",
+            "Retest"
+          ]
+        },
+        {
+          "key": "severity",
+          "label": "Severity",
+          "type": "choice",
+          "options": [
+            "Critical",
+            "High",
+            "Medium",
+            "Low"
+          ]
+        },
+        {
+          "key": "runDate",
+          "label": "Run date",
+          "type": "date"
+        },
+        {
+          "key": "duration",
+          "label": "Minutes",
+          "type": "number"
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "choice",
+          "options": [
+            "Sam Okafor",
+            "Marcus Cole",
+            "Elena Rossi"
+          ]
+        }
+      ],
+      "form": "Record a device, scenario, result and owner for each test run.",
+      "charts": [
+        {
+          "version": 1,
+          "name": "Runs by result",
+          "type": "donut",
+          "dimensions": [
+            {
+              "field": "result"
+            }
+          ],
+          "metrics": [
+            {
+              "aggregate": "count"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "name": "Runs by platform",
+          "type": "column",
+          "dimensions": [
+            {
+              "field": "platform"
+            }
+          ],
+          "metrics": [
+            {
+              "aggregate": "count"
+            }
+          ]
+        }
+      ],
+      "rowsFile": "datasets/qa-test-runs.json"
+    }
+  ],
+  "documents": [
+    {
+      "key": "brief",
+      "file": "documents/launch-brief.md",
+      "title": "Launch brief",
+      "list": "Mobile app launch/5 Launch",
+      "folder": "Reference"
+    },
+    {
+      "key": "matrix",
+      "file": "documents/qa-matrix.csv",
+      "title": "QA matrix.csv",
+      "list": "Mobile app launch/4 Test",
+      "folder": "Data exports"
+    },
+    {
+      "key": "releasePdf",
+      "file": "documents/release-one-pager.pdf",
+      "title": "Release one-pager.pdf",
+      "list": "Mobile app launch/5 Launch",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Launch workboard",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Notes",
+      "file": "drawings/product-launch-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Launch workboard workflow",
+      "file": "drawings/product-launch-diagram.excalidraw"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Meeting date",
+      "kind": "date",
+      "targets": [
+        "note"
+      ]
+    }
+  ]
+}

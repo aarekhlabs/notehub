@@ -1,0 +1,5 @@
+Variable,Type,Scale,Notes
+autonomy,ordinal,1-5,Control over work location
+belonging,ordinal,1-5,Feeling included
+wellbeing,ordinal,1-5,Self-reported wellbeing
+office_days,number,0-5,Days in office per week

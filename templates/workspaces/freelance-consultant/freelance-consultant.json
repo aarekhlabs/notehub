@@ -1,0 +1,325 @@
+{
+  "format": 1,
+  "id": "freelance-consultant",
+  "name": "Freelance consultant",
+  "domain": "Client work",
+  "description": "A freelance UX consultant with two active clients: a clients table, an invoices table with a chart, proposals, meeting notes and a weekly review habit. Tables are on. Includes realistic starter records, reference documents, an Excalidraw board, and editor examples.",
+  "settings": {
+    "tablesEnabled": true,
+    "projectsEnabled": false,
+    "wikiEnabled": false,
+    "whiteboardsEnabled": true
+  },
+  "people": [
+    {
+      "name": "Claire Dubois"
+    },
+    {
+      "name": "Dr. Amit Shah"
+    }
+  ],
+  "lists": [
+    "Clients/Harbor Coffee",
+    "Clients/Northwind Clinic",
+    "Admin",
+    "Business development"
+  ],
+  "tables": [
+    {
+      "name": "Clients",
+      "list": "Admin",
+      "fields": [
+        {
+          "key": "client",
+          "label": "Client",
+          "type": "text"
+        },
+        {
+          "key": "contact",
+          "label": "Contact",
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "choice",
+          "options": [
+            "Active",
+            "Proposal",
+            "Finished"
+          ]
+        },
+        {
+          "key": "rate",
+          "label": "Day rate",
+          "type": "currency",
+          "currency": "USD"
+        }
+      ],
+      "rowsFile": "datasets/clients.json",
+      "charts": []
+    },
+    {
+      "name": "Invoices",
+      "list": "Admin",
+      "form": "Add an invoice when you send it. Set the status to Paid when the money arrives.",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text"
+        },
+        {
+          "key": "client",
+          "label": "Client",
+          "type": "choice",
+          "options": [
+            "Harbor Coffee",
+            "Northwind Clinic",
+            "Kite & Co",
+            "Bluebird Books",
+            "Juniper Studio",
+            "Cedar Health",
+            "Atlas Travel",
+            "Mosaic Learning",
+            "BrightPath",
+            "Wildflower Books",
+            "Northstar Labs",
+            "Common Ground"
+          ]
+        },
+        {
+          "key": "issued",
+          "label": "Issued",
+          "type": "date"
+        },
+        {
+          "key": "due",
+          "label": "Due",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "currency",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "choice",
+          "options": [
+            "Draft",
+            "Sent",
+            "Paid",
+            "Overdue"
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "version": 1,
+          "name": "Invoiced by status",
+          "type": "column",
+          "dimensions": [
+            {
+              "field": "status"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "amount",
+              "aggregate": "sum"
+            }
+          ]
+        },
+        {
+          "version": 1,
+          "name": "Invoiced by client",
+          "type": "pie",
+          "dimensions": [
+            {
+              "field": "client"
+            }
+          ],
+          "metrics": [
+            {
+              "field": "amount",
+              "aggregate": "sum"
+            }
+          ]
+        }
+      ],
+      "rowsFile": "datasets/invoices.json"
+    }
+  ],
+  "items": [
+    {
+      "type": "task",
+      "title": "Send the revised checkout flow to Claire",
+      "list": "Clients/Harbor Coffee",
+      "due": 1,
+      "tags": [
+        "harbor"
+      ],
+      "people": [
+        "Claire Dubois"
+      ],
+      "checklist": [
+        "Update the prototype",
+        "Record a 3 minute walkthrough",
+        "Email the link"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Run usability tests on the new menu",
+      "list": "Clients/Harbor Coffee",
+      "due": 6,
+      "tags": [
+        "harbor"
+      ],
+      "checklist": [
+        "Recruit 5 participants",
+        "Prepare tasks",
+        "Book the room"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Chase invoice 2026-018",
+      "list": "Clients/Northwind Clinic",
+      "due": 0,
+      "tags": [
+        "northwind"
+      ],
+      "people": [
+        "Dr. Amit Shah"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Appointment reminder emails: draft the content",
+      "list": "Clients/Northwind Clinic",
+      "due": 9,
+      "tags": [
+        "northwind"
+      ]
+    },
+    {
+      "type": "task",
+      "title": "Finish the proposal for Kite & Co",
+      "list": "Business development",
+      "due": 3
+    },
+    {
+      "type": "task",
+      "title": "Send quarterly tax estimate",
+      "list": "Admin",
+      "due": 12
+    },
+    {
+      "type": "note",
+      "title": "Kick-off: Northwind appointment reminders",
+      "list": "Clients/Northwind Clinic",
+      "people": [
+        "Dr. Amit Shah"
+      ],
+      "body": "## Agenda\n- Goals for reminders\n- Who receives them, and when\n- Success measure\n\n## Action items\n- [ ] Send the patient survey results\n- [ ] Dana: propose three reminder timings",
+      "fields": {
+        "Meeting date": 4
+      }
+    },
+    {
+      "type": "note",
+      "title": "Harbor Coffee: what we know",
+      "list": "Clients/Harbor Coffee",
+      "tags": [
+        "harbor"
+      ],
+      "body": "# Harbor Coffee\n\nThree shops, 40% of orders now come through the app. The checkout takes five taps and people drop off at the tip screen.\n\n## Findings so far\n- Tip screen confuses first-time users\n- Loyalty stamps are hard to find\n- Customers like the order-ahead pickup times"
+    },
+    {
+      "type": "note",
+      "title": "Proposal: Kite & Co onboarding redesign",
+      "list": "Business development",
+      "body": "# Proposal\n\n**Scope:** review of the onboarding, two rounds of tests, a prototype.\n**Time:** 12 days over six weeks.\n**Fee:** 12 days at the day rate in the Clients table."
+    },
+    {
+      "type": "note",
+      "title": "Weekly review checklist",
+      "list": "Admin",
+      "body": "# Every Friday\n- [ ] Log time against each client\n- [ ] Send or chase invoices\n- [ ] Move finished tasks out of the way\n- [ ] Plan next week from Board view"
+    },
+    {
+      "key": "explore",
+      "type": "note",
+      "title": "Explore this workspace",
+      "list": "Business development",
+      "body": "# Explore this workspace\n\nUse this sample to try the editor and workspace tools.\n\n## Process\n```mermaid\nflowchart LR\n  Capture --> Review --> Complete\n```\n\n## Interaction\n```plantuml\n@startuml\nactor User\nparticipant NoteHub\nUser -> NoteHub: capture an update\nNoteHub --> User: link it to the work\n@enduml\n```\n\n## Live data\n```table\ntable: Clients\nrows: 8\n```\n\n```form\ntable: Clients\n```\n\n## Reference files\n{{doc:proposal}}\n{{doc:timesheet}}\n{{doc:invoicePdf}}\n\n## Excalidraw\n{{diagram:workflow}}\n{{whiteboard:board}}\n",
+      "documents": [
+        "proposal",
+        "timesheet",
+        "invoicePdf"
+      ]
+    }
+  ],
+  "revision": 5,
+  "documents": [
+    {
+      "key": "proposal",
+      "file": "documents/proposal.md",
+      "title": "Kite & Co proposal",
+      "list": "Business development",
+      "folder": "Reference"
+    },
+    {
+      "key": "timesheet",
+      "file": "documents/timesheet.csv",
+      "title": "Sample timesheet.csv",
+      "list": "Clients/Harbor Coffee",
+      "folder": "Data exports"
+    },
+    {
+      "key": "invoicePdf",
+      "file": "documents/invoice-example.pdf",
+      "title": "Invoice example.pdf",
+      "list": "Admin",
+      "folder": "Reference"
+    }
+  ],
+  "documentFolders": [
+    "Reference",
+    "Data exports"
+  ],
+  "whiteboards": [
+    {
+      "key": "board",
+      "title": "Client pipeline",
+      "description": "A starter drawing you can edit, expand, or replace.",
+      "list": "Business development",
+      "file": "drawings/freelance-consultant-board.excalidraw"
+    }
+  ],
+  "diagrams": [
+    {
+      "key": "workflow",
+      "name": "Client pipeline workflow",
+      "file": "drawings/freelance-consultant-diagram.excalidraw"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Meeting date",
+      "kind": "date",
+      "targets": [
+        "note"
+      ]
+    }
+  ]
+}

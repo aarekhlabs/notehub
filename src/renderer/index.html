@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Note Hub</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="styles/brightaccess.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/app.css?v=163" />
+    <link rel="stylesheet" href="build/excalidraw.css?v=0.18.1" />
+    <link rel="stylesheet" href="styles/source-diagrams.css?v=2" />
+    <link rel="stylesheet" href="styles/themes.css" />
+    <link rel="stylesheet" href="styles/tips.css?v=69" />
+    <link rel="stylesheet" href="styles/docbox.css?v=75" />
+    <link rel="stylesheet" href="styles/charts.css?v=3" />
+    <link rel="stylesheet" href="styles/ai.css?v=80" />
+    <link rel="stylesheet" href="styles/ai-refine.css?v=1" />
+    <link rel="stylesheet" href="styles/utilities.css?v=71" />
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="vendor/wunderbaum/wunderbaum.css" />
+    <link rel="stylesheet" href="vendor/fullcalendar/fullcalendar.css?v=7.1.3" />
+    <link rel="stylesheet" href="vendor/tabulator/tabulator.css?v=6.7.1" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toasts"></div>
+    <!-- shared (also used by main process and tests) -->
+    <script src="../shared/i18n.js?v=2"></script>
+    <script src="../shared/i18n-catalog.js?v=2"></script>
+    <script src="../shared/channels.js?v=76"></script>
+    <script src="../shared/util.js?v=67"></script>
+    <script src="../shared/tree.js?v=65"></script>
+    <script src="../shared/deps.js?v=66"></script>
+    <script src="../shared/frontmatter.js?v=65"></script>
+    <script src="../shared/gantt.js?v=67"></script>
+    <script src="vendor/preview/jszip.min.js"></script>
+    <script src="build/exceljs.js?v=1"></script>
+    <script src="../shared/xlsx.js?v=68"></script>
+    <script src="../shared/imageResource.js?v=2"></script>
+    <script src="../shared/whiteboardOps.js?v=4"></script>
+    <script src="../shared/wiki.js?v=66"></script>
+    <script src="../shared/shortcuts.js?v=1"></script>
+    <script src="../shared/itemOrder.js?v=2"></script>
+    <script src="../shared/milestones.js?v=2"></script>
+    <script src="../shared/wikiMeta.js?v=1"></script>
+    <script src="../shared/navigation.js?v=5"></script>
+    <script src="../shared/searchQuery.js?v=1"></script>
+    <script src="../shared/fields.js?v=67"></script>
+    <script src="../shared/workspace.js?v=69"></script>
+    <script src="../shared/table.js?v=68"></script>
+    <script src="../shared/formula.js?v=1"></script>
+    <script src="../shared/chartSource.js?v=1"></script>
+    <script src="../shared/chart.js?v=68"></script>
+    <script src="../shared/ai.js?v=80"></script>
+    <script src="vendor/markdown-it.min.js"></script>
+    <script src="vendor/wunderbaum/wunderbaum.umd.min.js"></script>
+    <script src="../shared/markdown.js?v=99"></script>
+    <script src="build/tiptap.js?v=95"></script>
+    <script src="build/codemirror.js?v=4"></script>
+    <script src="../shared/richSchema.js?v=99"></script>
+    <!-- core -->
+    <script src="js/core/dom.js?v=65"></script>
+    <script src="js/core/icons.js?v=94"></script>
+    <script src="js/core/store.js?v=66"></script>
+    <script src="js/core/i18n.js?v=73"></script>
+    <script src="js/core/mock.js?v=82"></script>
+    <script src="js/core/api.js?v=67"></script>
+    <script src="js/core/router.js?v=69"></script>
+    <!-- components -->
+    <script src="build/floating.js?v=1"></script>
+    <script src="build/dagre.js?v=1"></script>
+    <script src="js/components/ui.js?v=102"></script>
+    <script src="js/components/appearance.js?v=92"></script>
+    <script src="js/components/highlight.js?v=65"></script>
+    <script src="js/components/sanitize.js?v=2"></script>
+    <script src="js/components/filePreview.js?v=78"></script>
+    <script src="js/components/commands.js?v=98"></script>
+    <script src="js/components/datePicker.js?v=3"></script>
+    <script src="js/components/mermaid.js?v=67"></script>
+    <script src="js/components/plantuml.js?v=69"></script>
+    <script src="js/components/sourceDiagrams.js?v=3"></script>
+    <script src="js/components/diagram.js?v=69"></script>
+    <script src="js/components/dataEmbed.js?v=68"></script>
+    <script src="js/components/rebuildReport.js?v=1"></script>
+    <script src="js/components/tagBar.js?v=67"></script>
+    <script src="js/components/pageSections.js?v=4"></script>
+    <script src="js/components/cards.js?v=68"></script>
+    <script src="js/components/sections.js?v=69"></script>
+    <script src="js/components/pickField.js?v=68"></script>
+    <script src="js/components/fields.js?v=67"></script>
+    <script src="js/components/textFormat.js?v=93"></script>
+    <script src="js/components/aiRefine.js?v=4"></script>
+    <script src="js/components/richEditor.js?v=104"></script>
+    <script src="js/components/markdownEditor.js?v=108"></script>
+    <script src="js/components/itemList.js?v=67"></script>
+    <script src="js/components/docBrowser.js?v=68"></script>
+    <script src="js/components/graph.js?v=65"></script>
+    <script src="js/components/dialogs.js?v=68"></script>
+    <script src="js/components/nodeMenu.js?v=70"></script>
+    <script src="js/components/nodePage.js?v=71"></script>
+    <script src="js/components/checklist.js?v=66"></script>
+    <script src="js/components/deps.js?v=67"></script>
+    <script src="js/components/depGraph.js?v=69"></script>
+    <script src="js/components/exportSvg.js?v=67"></script>
+    <script src="js/components/whiteboardLibraries.js?v=3"></script>
+    <script src="js/components/whiteboardImages.js?v=4"></script>
+    <script src="js/components/whiteboardMermaid.js?v=6"></script>
+    <script src="js/components/whiteboard.js?v=73"></script>
+    <script src="js/components/chartSvg.js?v=68"></script>
+    <script src="js/components/chartJs.js?v=69"></script>
+    <script src="js/components/chartView.js?v=1"></script>
+    <script src="js/components/chartCalc.js?v=1"></script>
+    <script src="js/components/chartBuilder.js?v=2"></script>
+    <script src="build/tabulator.js?v=6.7.1"></script>
+    <script src="js/components/tableEditor.js?v=70"></script>
+    <script src="js/components/resources.js?v=93"></script>
+    <script src="js/components/linkPreview.js?v=2"></script>
+    <script src="js/components/noteActions.js?v=5"></script>
+    <script src="js/components/itemDetail.js?v=80"></script>
+    <!-- views -->
+    <script src="js/views/dashboard.js?v=68"></script>
+    <script src="js/views/workspace.js?v=74"></script>
+    <script src="js/views/lists.js?v=72"></script>
+    <script src="js/views/board.js?v=67"></script>
+    <script src="js/views/calendar.js?v=74"></script>
+    <script src="js/views/review.js?v=68"></script>
+    <script src="js/views/search.js?v=68"></script>
+    <script src="js/views/facets.js?v=3"></script>
+    <script src="js/components/sidePanel.js?v=67"></script>
+    <script src="vendor/fullcalendar/fullcalendar.js?v=7.1.3"></script>
+    <script src="js/views/gantt.js?v=72"></script>
+    <script src="js/components/sampleProject.js?v=67"></script>
+    <script src="js/views/wiki.js?v=74"></script>
+    <script src="js/views/settings/common.js?v=70"></script>
+    <script src="js/views/settings/storage.js?v=74"></script>
+    <script src="js/views/settings/general.js?v=73"></script>
+    <script src="js/views/settings/appearance.js?v=72"></script>
+    <script src="js/views/settings/language.js?v=71"></script>
+    <script src="js/views/settings/features.js?v=76"></script>
+    <script src="js/views/settings/tips.js?v=71"></script>
+    <script src="js/views/settings/ai.js?v=80"></script>
+    <script src="js/views/settings/documents.js?v=72"></script>
+    <script src="js/views/settings/calendar.js?v=73"></script>
+    <script src="js/views/settings/fields.js?v=71"></script>
+    <script src="js/views/settings/vault.js?v=71"></script>
+    <script src="js/views/settings/editor.js?v=93"></script>
+    <script src="js/views/settings/backup.js?v=71"></script>
+    <script src="js/views/settings/about.js?v=75"></script>
+    <script src="js/views/settings.js?v=82"></script>
+    <script src="js/components/tips.js?v=114"></script>
+    <script src="js/components/aiChat.js?v=83"></script>
+    <!-- app shell -->
+    <script src="js/app/tooltips.js?v=70"></script>
+    <script src="js/app/sidebar.js?v=75"></script>
+    <script src="js/app/workspaces.js?v=71"></script>
+    <script src="js/app/folders.js?v=71"></script>
+    <script src="js/app/firstRun.js?v=72"></script>
+    <script src="js/app/globalEvents.js?v=96"></script>
+    <script src="js/app/navbar.js?v=3"></script>
+    <script src="js/app.js?v=101"></script>
+  </body>
+</html>

@@ -1,0 +1,434 @@
+[
+  {
+    "month": "-11",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1664
+  },
+  {
+    "month": "-11",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 673
+  },
+  {
+    "month": "-11",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 242
+  },
+  {
+    "month": "-11",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 197
+  },
+  {
+    "month": "-11",
+    "category": "Health",
+    "budget": 100,
+    "actual": 49
+  },
+  {
+    "month": "-11",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 185
+  },
+  {
+    "month": "-10",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1622
+  },
+  {
+    "month": "-10",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 587
+  },
+  {
+    "month": "-10",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 276
+  },
+  {
+    "month": "-10",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 162
+  },
+  {
+    "month": "-10",
+    "category": "Health",
+    "budget": 100,
+    "actual": 22
+  },
+  {
+    "month": "-10",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 94
+  },
+  {
+    "month": "-9",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1627
+  },
+  {
+    "month": "-9",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 521
+  },
+  {
+    "month": "-9",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 266
+  },
+  {
+    "month": "-9",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 226
+  },
+  {
+    "month": "-9",
+    "category": "Health",
+    "budget": 100,
+    "actual": 74
+  },
+  {
+    "month": "-9",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 177
+  },
+  {
+    "month": "-8",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1649
+  },
+  {
+    "month": "-8",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 598
+  },
+  {
+    "month": "-8",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 258
+  },
+  {
+    "month": "-8",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 174
+  },
+  {
+    "month": "-8",
+    "category": "Health",
+    "budget": 100,
+    "actual": 79
+  },
+  {
+    "month": "-8",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 205
+  },
+  {
+    "month": "-7",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1608
+  },
+  {
+    "month": "-7",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 605
+  },
+  {
+    "month": "-7",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 219
+  },
+  {
+    "month": "-7",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 237
+  },
+  {
+    "month": "-7",
+    "category": "Health",
+    "budget": 100,
+    "actual": 118
+  },
+  {
+    "month": "-7",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 125
+  },
+  {
+    "month": "-6",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1664
+  },
+  {
+    "month": "-6",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 595
+  },
+  {
+    "month": "-6",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 236
+  },
+  {
+    "month": "-6",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 259
+  },
+  {
+    "month": "-6",
+    "category": "Health",
+    "budget": 100,
+    "actual": 86
+  },
+  {
+    "month": "-6",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 98
+  },
+  {
+    "month": "-5",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1635
+  },
+  {
+    "month": "-5",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 538
+  },
+  {
+    "month": "-5",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 211
+  },
+  {
+    "month": "-5",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 210
+  },
+  {
+    "month": "-5",
+    "category": "Health",
+    "budget": 100,
+    "actual": 126
+  },
+  {
+    "month": "-5",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 124
+  },
+  {
+    "month": "-4",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1613
+  },
+  {
+    "month": "-4",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 615
+  },
+  {
+    "month": "-4",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 266
+  },
+  {
+    "month": "-4",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 211
+  },
+  {
+    "month": "-4",
+    "category": "Health",
+    "budget": 100,
+    "actual": 58
+  },
+  {
+    "month": "-4",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 207
+  },
+  {
+    "month": "-3",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1610
+  },
+  {
+    "month": "-3",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 534
+  },
+  {
+    "month": "-3",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 250
+  },
+  {
+    "month": "-3",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 257
+  },
+  {
+    "month": "-3",
+    "category": "Health",
+    "budget": 100,
+    "actual": 90
+  },
+  {
+    "month": "-3",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 133
+  },
+  {
+    "month": "-2",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1677
+  },
+  {
+    "month": "-2",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 545
+  },
+  {
+    "month": "-2",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 271
+  },
+  {
+    "month": "-2",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 231
+  },
+  {
+    "month": "-2",
+    "category": "Health",
+    "budget": 100,
+    "actual": 27
+  },
+  {
+    "month": "-2",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 178
+  },
+  {
+    "month": "-1",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 1622
+  },
+  {
+    "month": "-1",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 635
+  },
+  {
+    "month": "-1",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 280
+  },
+  {
+    "month": "-1",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 207
+  },
+  {
+    "month": "-1",
+    "category": "Health",
+    "budget": 100,
+    "actual": 107
+  },
+  {
+    "month": "-1",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 195
+  },
+  {
+    "month": "0",
+    "category": "Housing",
+    "budget": 1650,
+    "actual": 966
+  },
+  {
+    "month": "0",
+    "category": "Groceries",
+    "budget": 600,
+    "actual": 314
+  },
+  {
+    "month": "0",
+    "category": "Transport",
+    "budget": 260,
+    "actual": 138
+  },
+  {
+    "month": "0",
+    "category": "Eating out",
+    "budget": 200,
+    "actual": 154
+  },
+  {
+    "month": "0",
+    "category": "Health",
+    "budget": 100,
+    "actual": 19
+  },
+  {
+    "month": "0",
+    "category": "Fun",
+    "budget": 150,
+    "actual": 75
+  }
+]

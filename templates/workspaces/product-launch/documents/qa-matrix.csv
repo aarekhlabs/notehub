@@ -1,0 +1,4 @@
+Case,Platform,Area,Expected result
+QA-001,iOS,Sign in,Returns to booking
+QA-002,Android,Payment,Shows receipt
+QA-003,iOS,Offline,Explains connection loss

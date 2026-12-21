@@ -1,0 +1,4 @@
+Open P1: none
+Waiting on engineering: SUP-105
+Next customer update: 14:30
+Escalation lead: Owen

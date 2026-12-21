@@ -1,0 +1,802 @@
+[
+  {
+    "caseId": "QA-001",
+    "scenario": "Cold launch with saved booking",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Medium",
+    "runDate": "-5",
+    "duration": 4,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-002",
+    "scenario": "Cold launch with saved booking (record 002)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-107",
+    "duration": 7.7,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-003",
+    "scenario": "Cold launch with saved booking (record 003)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-94",
+    "duration": 11.4,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-004",
+    "scenario": "Cold launch with saved booking (record 004)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-81",
+    "duration": 15.1,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-005",
+    "scenario": "Cold launch with saved booking (record 005)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-68",
+    "duration": 18.8,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-006",
+    "scenario": "Cold launch with saved booking (record 006)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-55",
+    "duration": 22.5,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-007",
+    "scenario": "Cold launch with saved booking (record 007)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-42",
+    "duration": 26.2,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-008",
+    "scenario": "Cold launch with saved booking (record 008)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-29",
+    "duration": 29.9,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-009",
+    "scenario": "Cold launch with saved booking (record 009)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-16",
+    "duration": 33.6,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-010",
+    "scenario": "Cold launch with saved booking (record 010)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-3",
+    "duration": 37.3,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-011",
+    "scenario": "Cold launch with saved booking (record 011)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "10",
+    "duration": 41,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-012",
+    "scenario": "Cold launch with saved booking (record 012)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "23",
+    "duration": 44.7,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-013",
+    "scenario": "Cold launch with saved booking (record 013)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "36",
+    "duration": 48.4,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-014",
+    "scenario": "Cold launch with saved booking (record 014)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "49",
+    "duration": 52.1,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-015",
+    "scenario": "Cold launch with saved booking (record 015)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-119",
+    "duration": 55.8,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-016",
+    "scenario": "Cold launch with saved booking (record 016)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-106",
+    "duration": 59.5,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-017",
+    "scenario": "Cold launch with saved booking (record 017)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-93",
+    "duration": 63.2,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-018",
+    "scenario": "Cold launch with saved booking (record 018)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-80",
+    "duration": 66.9,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-019",
+    "scenario": "Cold launch with saved booking (record 019)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-67",
+    "duration": 70.6,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-020",
+    "scenario": "Cold launch with saved booking (record 020)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-54",
+    "duration": 74.3,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-021",
+    "scenario": "Cold launch with saved booking (record 021)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-41",
+    "duration": 78,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-022",
+    "scenario": "Cold launch with saved booking (record 022)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-28",
+    "duration": 81.7,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-023",
+    "scenario": "Cold launch with saved booking (record 023)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-15",
+    "duration": 85.4,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-024",
+    "scenario": "Cold launch with saved booking (record 024)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-2",
+    "duration": 89.1,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-025",
+    "scenario": "Cold launch with saved booking (record 025)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "11",
+    "duration": 92.8,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-026",
+    "scenario": "Cold launch with saved booking (record 026)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "24",
+    "duration": 96.5,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-027",
+    "scenario": "Cold launch with saved booking (record 027)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "37",
+    "duration": 5.2,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-028",
+    "scenario": "Cold launch with saved booking (record 028)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "50",
+    "duration": 8.9,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-029",
+    "scenario": "Cold launch with saved booking (record 029)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-118",
+    "duration": 12.6,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-030",
+    "scenario": "Cold launch with saved booking (record 030)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-105",
+    "duration": 16.3,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-031",
+    "scenario": "Cold launch with saved booking (record 031)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-92",
+    "duration": 20,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-032",
+    "scenario": "Cold launch with saved booking (record 032)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-79",
+    "duration": 23.7,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-033",
+    "scenario": "Cold launch with saved booking (record 033)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-66",
+    "duration": 27.4,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-034",
+    "scenario": "Cold launch with saved booking (record 034)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-53",
+    "duration": 31.1,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-035",
+    "scenario": "Cold launch with saved booking (record 035)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-40",
+    "duration": 34.8,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-036",
+    "scenario": "Cold launch with saved booking (record 036)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-27",
+    "duration": 38.5,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-037",
+    "scenario": "Cold launch with saved booking (record 037)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-14",
+    "duration": 42.2,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-038",
+    "scenario": "Cold launch with saved booking (record 038)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-1",
+    "duration": 45.9,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-039",
+    "scenario": "Cold launch with saved booking (record 039)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "12",
+    "duration": 49.6,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-040",
+    "scenario": "Cold launch with saved booking (record 040)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "25",
+    "duration": 53.3,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-041",
+    "scenario": "Cold launch with saved booking (record 041)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "38",
+    "duration": 57,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-042",
+    "scenario": "Cold launch with saved booking (record 042)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "51",
+    "duration": 60.7,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-043",
+    "scenario": "Cold launch with saved booking (record 043)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-117",
+    "duration": 64.4,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-044",
+    "scenario": "Cold launch with saved booking (record 044)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-104",
+    "duration": 68.1,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-045",
+    "scenario": "Cold launch with saved booking (record 045)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-91",
+    "duration": 71.8,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-046",
+    "scenario": "Cold launch with saved booking (record 046)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-78",
+    "duration": 75.5,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-047",
+    "scenario": "Cold launch with saved booking (record 047)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-65",
+    "duration": 79.2,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-048",
+    "scenario": "Cold launch with saved booking (record 048)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-52",
+    "duration": 82.9,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-049",
+    "scenario": "Cold launch with saved booking (record 049)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-39",
+    "duration": 86.6,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-050",
+    "scenario": "Cold launch with saved booking (record 050)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-26",
+    "duration": 90.3,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-051",
+    "scenario": "Cold launch with saved booking (record 051)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-13",
+    "duration": 94,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-052",
+    "scenario": "Cold launch with saved booking (record 052)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "0",
+    "duration": 97.7,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-053",
+    "scenario": "Cold launch with saved booking (record 053)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "13",
+    "duration": 6.4,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-054",
+    "scenario": "Cold launch with saved booking (record 054)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "26",
+    "duration": 10.1,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-055",
+    "scenario": "Cold launch with saved booking (record 055)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "39",
+    "duration": 13.8,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-056",
+    "scenario": "Cold launch with saved booking (record 056)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "52",
+    "duration": 17.5,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-057",
+    "scenario": "Cold launch with saved booking (record 057)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-116",
+    "duration": 21.2,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-058",
+    "scenario": "Cold launch with saved booking (record 058)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-103",
+    "duration": 24.9,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-059",
+    "scenario": "Cold launch with saved booking (record 059)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-90",
+    "duration": 28.6,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-060",
+    "scenario": "Cold launch with saved booking (record 060)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-77",
+    "duration": 32.3,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-061",
+    "scenario": "Booking confirmation after network recovery (run 061)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-60",
+    "duration": 13,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-062",
+    "scenario": "Payment retry with expired card (run 062)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-67",
+    "duration": 24,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-063",
+    "scenario": "Accessibility focus order in checkout (run 063)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-74",
+    "duration": 10,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-064",
+    "scenario": "Saved itinerary restored after restart (run 064)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-81",
+    "duration": 21,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-065",
+    "scenario": "Receipt download on a narrow screen (run 065)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-88",
+    "duration": 7,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-066",
+    "scenario": "Booking confirmation after network recovery (run 066)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-95",
+    "duration": 18,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-067",
+    "scenario": "Payment retry with expired card (run 067)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-102",
+    "duration": 4,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-068",
+    "scenario": "Accessibility focus order in checkout (run 068)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-109",
+    "duration": 15,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-069",
+    "scenario": "Saved itinerary restored after restart (run 069)",
+    "platform": "Web",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-116",
+    "duration": 26,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-070",
+    "scenario": "Receipt download on a narrow screen (run 070)",
+    "platform": "iOS",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-123",
+    "duration": 12,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-071",
+    "scenario": "Booking confirmation after network recovery (run 071)",
+    "platform": "Android",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-130",
+    "duration": 23,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-072",
+    "scenario": "Payment retry with expired card (run 072)",
+    "platform": "Web",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-137",
+    "duration": 9,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-073",
+    "scenario": "Accessibility focus order in checkout (run 073)",
+    "platform": "iOS",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-144",
+    "duration": 20,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-074",
+    "scenario": "Saved itinerary restored after restart (run 074)",
+    "platform": "Android",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-151",
+    "duration": 6,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-075",
+    "scenario": "Receipt download on a narrow screen (run 075)",
+    "platform": "Web",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-158",
+    "duration": 17,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-076",
+    "scenario": "Booking confirmation after network recovery (run 076)",
+    "platform": "iOS",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-165",
+    "duration": 3,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-077",
+    "scenario": "Payment retry with expired card (run 077)",
+    "platform": "Android",
+    "result": "Passed",
+    "severity": "Critical",
+    "runDate": "-172",
+    "duration": 14,
+    "owner": "Marcus Cole"
+  },
+  {
+    "caseId": "QA-078",
+    "scenario": "Accessibility focus order in checkout (run 078)",
+    "platform": "Web",
+    "result": "Failed",
+    "severity": "High",
+    "runDate": "-179",
+    "duration": 25,
+    "owner": "Elena Rossi"
+  },
+  {
+    "caseId": "QA-079",
+    "scenario": "Saved itinerary restored after restart (run 079)",
+    "platform": "iOS",
+    "result": "Blocked",
+    "severity": "Medium",
+    "runDate": "-6",
+    "duration": 11,
+    "owner": "Sam Okafor"
+  },
+  {
+    "caseId": "QA-080",
+    "scenario": "Receipt download on a narrow screen (run 080)",
+    "platform": "Android",
+    "result": "Retest",
+    "severity": "Low",
+    "runDate": "-13",
+    "duration": 22,
+    "owner": "Marcus Cole"
+  }
+]
