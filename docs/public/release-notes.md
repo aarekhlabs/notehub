@@ -1,6 +1,8 @@
 # Note Hub Desktop beta
 
-First release. Note Hub keeps notes, tasks, links and documents in one place on your computer. Everything works offline.
+First public beta of Note Hub Desktop: notes, tasks, a wiki, tables, whiteboards and diagrams in one workspace on your computer. Works offline, keeps your data in plain files, free and open source.
+
+<!-- downloads -->
 
 ## What is in it
 
