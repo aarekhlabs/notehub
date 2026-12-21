@@ -1,4 +1,4 @@
-# Unit tests on every push to main and every pull request. Installers are built by release.yml when a version tag is pushed.
+# Unit tests on every push to main and every pull request. Installers are built by release.yml when it is started by hand.
 # Linux and Windows run on every change. macOS minutes count ten times on private repositories, so macOS runs only when
 # started by hand (Actions > CI > Run workflow, with "Include macOS" ticked).
 name: CI

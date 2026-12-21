@@ -6,7 +6,7 @@ Notes, tasks, links, files, whiteboards, tables and wikis in one place, kept as 
 
 Published by [AarekhLabs](https://aarekhlabs.com). Website: [notehub.aarekhlabs.com](https://notehub.aarekhlabs.com).
 
-> **Beta.** Note Hub Desktop is provided as is under the MIT licence, with best-effort support and no guaranteed response times. Keep backups of your data. See the [release notes](docs/public/release-notes-0.1.0.md) for the full beta terms.
+> **Beta.** Note Hub Desktop is provided as is under the MIT licence, with best-effort support and no guaranteed response times. Keep backups of your data. See the [release notes](docs/public/release-notes.md) for the full beta terms.
 
 ## What it does
 
@@ -46,7 +46,7 @@ npm run dist:store # Microsoft Store package (on Windows)
 npm run dist:mac   # macOS disk images (on a Mac)
 ```
 
-Every merge to `main` raises the version, and published installers are built by GitHub Actions when a release is started; see [Releases](docs/developer/development.md#releases).
+Every merge to `main` raises the build number, each release raises the minor version, and published installers are built by GitHub Actions when a release is started; see [Releases](docs/developer/development.md#releases).
 
 [Development](docs/developer/development.md) covers the details, including the browser preview with sample data and how to recapture the user guide's screenshots. Rules for changing each area of the code are in [`.claude/skills/`](.claude/skills), indexed in [CLAUDE.md](CLAUDE.md); they apply to people and AI assistants alike.
 
