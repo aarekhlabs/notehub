@@ -56,13 +56,15 @@ GitHub Actions builds the installers that are published:
 2. In GitHub, open Actions > Release > Run workflow, keep the branch `main`, tick "Create a draft release" and run it. `.github/workflows/release.yml` checks that the version on `main` has no release yet, runs the unit tests, builds the macOS disk images (Intel and Apple silicon) and the Windows installer, and creates a draft release `v<version>` with the installers, `SHA256SUMS.txt` and `docs/public/release-notes-<major>.<minor>.0.md` as its text. Versions below 1.0 are marked as pre-releases.
 3. Download the installers from the draft, try them, then publish the release on GitHub. Publishing creates the tag.
 
+Only a repository admin can create a release: the workflow refuses a draft release for anyone else, and the "Protect release tags" rule lets only admins create, move or delete `v*` tags.
+
 Signing comes from repository secrets; without them the installers are unsigned and the run shows a warning. macOS: `MAC_CERTIFICATE` (the Developer ID Application certificate as a base64 `.p12`) and `MAC_CERTIFICATE_PASSWORD`; for notarization also `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. Windows: `WINDOWS_CERTIFICATE` (a base64 `.pfx`) and `WINDOWS_CERTIFICATE_PASSWORD`. When the repository variables `STORE_IDENTITY_NAME` and `STORE_PUBLISHER` hold the Partner Center identity, the run also builds the Microsoft Store MSIX as a workflow artifact named `store-package`, for upload to Partner Center.
 
 To build installers without making a release, run the workflow without the tick; the installers are kept as workflow artifacts.
 
 ## Changing main
 
-`main` is protected: every change reaches it through a pull request, and the CI unit tests on Linux and Windows must pass before it can be merged. No review approval is needed. `main` cannot be deleted or force-pushed. Only the Version workflow's deploy key pushes to it directly, to commit the raised version after a merge. Work on a branch, push it, open a pull request (`gh pr create`), and merge it once the checks are green.
+`main` is protected: every change reaches it through a pull request, and the CI unit tests on Linux and Windows must pass before it can be merged. No review approval is needed. `main` cannot be deleted or force-pushed. Only the Version workflow's deploy key pushes to it directly, to commit the raised version after a merge. Only invited collaborators can open pull requests, and only the repository admin can merge them; anyone can fork. Work on a branch, push it, open a pull request (`gh pr create`), and merge it once the checks are green.
 
 ## Screenshots in the user guide
 
