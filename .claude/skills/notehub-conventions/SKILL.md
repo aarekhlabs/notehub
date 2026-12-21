@@ -79,4 +79,4 @@ Opening `src/renderer/index.html` in a browser uses `core/mock.js` with sample d
 6. Docs and the matching skill are updated.
 7. `npm test` passes, and the e2e scripts for the area you changed pass.
 8. After a visible change, the user guide's screenshots are recaptured.
-9. The change is on a branch and goes to `main` through a pull request; never push to `main` directly. Leave the version alone: merging raises it (see "Changing main" in `docs/developer/development.md`).
+9. The change is on a branch and goes to `main` through a pull request; never push to `main` directly. Leave the version alone: merging raises the build number and a release raises the minor version (see "Changing main" in `docs/developer/development.md`).
