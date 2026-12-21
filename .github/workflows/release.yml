@@ -199,10 +199,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.check.outputs.version }}
           SHA: ${{ needs.check.outputs.sha }}
+          MAC_SIGNED: ${{ secrets.APPLE_ID != '' }}
+          WINDOWS_SIGNED: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
         run: |
+          # The text is docs/public/release-notes.md without its first heading; a Download table with this version's
+          # file names replaces its "<!-- downloads -->" line.
           IFS=. read -r major _ <<< "$VERSION"
-          notes=docs/public/release-notes.md
-          prerelease=""
-          [ "$major" = 0 ] && prerelease="--prerelease"
-          gh release create "v$VERSION" out/* --draft $prerelease --target "$SHA" \
-            --title "Note Hub Desktop $VERSION" --notes-file "$notes"
+          title="Note Hub Desktop $VERSION"; prerelease=""; n="NoteHub-$VERSION"
+          if [ "$major" = 0 ]; then title="$title beta"; prerelease="--prerelease"; n="$n-beta"; fi
+          for f in "$n-win-x64.exe" "$n-win-x64.zip" "$n-mac-arm64.dmg" "$n-mac-x64.dmg"; do
+            [ -f "out/$f" ] || { echo "::error::Missing out/$f"; ls out; exit 1; }
+          done
+          dl="$RUNNER_TEMP/downloads.md"
+          {
+            echo "## Download"; echo
+            echo "| Your computer | File |"; echo "| --- | --- |"
+            echo "| Windows 10 or 11 (also ARM PCs) | \`$n-win-x64.exe\`: installer |"
+            echo "| Windows, without installing | \`$n-win-x64.zip\`: unzip and run \`Note Hub.exe\` |"
+            echo "| Mac with Apple silicon (M1 and later) | \`$n-mac-arm64.dmg\` |"
+            echo "| Mac with Intel | \`$n-mac-x64.dmg\` |"
+            echo
+            line=""
+            [ "$MAC_SIGNED" = true ] && line="The Mac app is signed and notarized by Apple. "
+            if [ "$WINDOWS_SIGNED" = true ]; then line="${line}The Windows app is code-signed. "
+            else line="${line}The Windows app is not code-signed yet: if Windows shows \"Windows protected your PC\", choose **More info > Run anyway**. "; fi
+            echo "${line}\`SHA256SUMS.txt\` lists checksums to verify the downloads."
+          } > "$dl"
+          awk -v f="$dl" 'NR == 1 && /^# / { skip = 1; next } skip && /^$/ { skip = 0; next } /^<!-- downloads -->/ { while ((getline l < f) > 0) print l; next } { skip = 0; print }' \
+            docs/public/release-notes.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" out/* --draft $prerelease --target "$SHA" --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
