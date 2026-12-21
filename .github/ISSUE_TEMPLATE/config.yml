@@ -7,5 +7,5 @@ contact_links:
     url: mailto:notehub.support@aarekhlabs.com
     about: For anything you'd rather not post publicly. Support is best effort.
   - name: Security problem
-    url: mailto:notehub.support@aarekhlabs.com?subject=Security
-    about: Please report security problems privately by email, not as a public issue.
+    url: https://github.com/aarekhlabs/notehub/security/policy
+    about: Report security problems privately, as the security policy describes, not as a public issue.
