@@ -60,6 +60,10 @@ Signing comes from repository secrets; without them the installers are unsigned 
 
 To build installers without making a release, run the workflow without the tick; the installers are kept as workflow artifacts.
 
+## Changing main
+
+`main` is protected: every change reaches it through a pull request, and the CI unit tests on Linux and Windows must pass before it can be merged. No review approval is needed. `main` cannot be deleted or force-pushed. Only the Version workflow's deploy key pushes to it directly, to commit the raised version after a merge. Work on a branch, push it, open a pull request (`gh pr create`), and merge it once the checks are green.
+
 ## Screenshots in the user guide
 
 The images in `docs/public/images/` come from `node scripts/capture-doc-screenshots.js` (close Note Hub first; on Windows run it from a path that starts with an uppercase `C:\`). It creates a throwaway data folder (`C:\NoteHub sample` on Windows, `/tmp/notehub-sample` elsewhere, so no user name appears in a path), builds the Product launch template workspace, adds a few tasks, links, a shortcut and a wiki, and captures each view at 1280 x 820. Pass names, such as `board-view search`, to capture only those. Recapture after any visible change.
