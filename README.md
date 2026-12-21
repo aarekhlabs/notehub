@@ -54,6 +54,8 @@ Every merge to `main` raises the version, and published installers are built by 
 
 Report a problem or ask for a feature as a [GitHub issue](https://github.com/aarekhlabs/notehub/issues), with your version (shown in the sidebar) and the steps that cause it. You can also email notehub.support@aarekhlabs.com. Support is best effort.
 
+Anyone can fork the repository under the MIT licence. Pull requests are open to invited collaborators only; to propose a change, open an issue first.
+
 ## Licence
 
 [MIT](LICENSE), © 2026 AarekhLabs. Third-party libraries and their licences are listed in [`contrib/`](contrib/README.md) and in the app under Settings > About.

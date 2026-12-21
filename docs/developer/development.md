@@ -64,7 +64,7 @@ To build installers without making a release, run the workflow without the tick;
 
 ## Changing main
 
-`main` is protected: every change reaches it through a pull request, and the CI unit tests on Linux and Windows must pass before it can be merged. No review approval is needed. `main` cannot be deleted or force-pushed. Only the Version workflow's deploy key pushes to it directly, to commit the raised version after a merge. Work on a branch, push it, open a pull request (`gh pr create`), and merge it once the checks are green.
+`main` is protected: every change reaches it through a pull request, and the CI unit tests on Linux and Windows must pass before it can be merged. No review approval is needed. `main` cannot be deleted or force-pushed. Only the Version workflow's deploy key pushes to it directly, to commit the raised version after a merge. Only invited collaborators can open pull requests, and only the repository admin can merge them; anyone can fork. Work on a branch, push it, open a pull request (`gh pr create`), and merge it once the checks are green.
 
 ## Screenshots in the user guide
 
