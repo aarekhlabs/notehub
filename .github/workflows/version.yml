@@ -1,0 +1,50 @@
+# Raises the version after every merge (or push) to main: the minor number and the build number each go up by one, for
+# example 0.1.126 to 0.2.127. If the merge changed major or minor by hand, only the build number goes up.
+# The new version is committed as "Version <version> [skip ci]"; [skip ci] stops that commit from starting any workflow.
+# Add [skip version] to a commit message on main to leave the version as it is.
+#
+# It pushes with the deploy key in the secret VERSION_PUSH_KEY (a write deploy key of this repository) when that secret
+# exists, because the rules on main let only that key push directly. Without it, it pushes with the workflow's own token,
+# which works only while main has no rules.
+name: Version
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    if: ${{ !contains(github.event.head_commit.message, '[skip version]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.VERSION_PUSH_KEY }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Raise the version
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            node scripts/bump-version.js minor --since "$BEFORE"
+          else
+            node scripts/bump-version.js minor
+          fi
+          version=$(node -p "require('./package.json').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -am "Version $version [skip ci]"
+          git push origin HEAD:main
+          echo "### Version $version" >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,7 @@
-# Builds the installers when a version tag is pushed (v0.1.127, made by `npm run release`) and puts them in a
-# draft GitHub release, which you check and then publish by hand. Versions below 1.0 are marked as pre-releases.
+# Builds the installers for the version on main when you start it (Actions > Release > Run workflow). With "Create a
+# draft release" ticked, it also creates a draft GitHub release v<version> with the installers, which you check and then
+# publish by hand; publishing creates the tag. Versions below 1.0 are marked as pre-releases. Without the tick, the
+# installers are kept as workflow artifacts only. The version itself goes up on every merge (version.yml).
 #
 # Signing is turned on by repository secrets (Settings > Secrets and variables > Actions). Without them the
 # installers are built unsigned and the run shows a warning.
@@ -8,14 +10,15 @@
 #   Windows: WINDOWS_CERTIFICATE (.pfx, base64), WINDOWS_CERTIFICATE_PASSWORD
 # The Microsoft Store package is built only when the repository variables STORE_IDENTITY_NAME and STORE_PUBLISHER
 # (from Partner Center) are set. It is kept as a workflow artifact for upload to Partner Center, not added to the release.
-#
-# Run it by hand (Actions > Release > Run workflow) to build the installers as workflow artifacts without a release.
 name: Release
 
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release:
+        description: Create a draft release
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.ref }}
@@ -36,13 +39,16 @@ jobs:
           node-version: 26
           cache: npm
       - id: version
-        name: Tag matches package.json
+        name: Version not released yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
         run: |
           version=$(node -p "require('./package.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version. Make tags with npm run release."
-            exit 1
+          if [ "$RELEASE" = true ]; then
+            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Releases are made from main."; exit 1; fi
+            if gh release view "v$version" >/dev/null 2>&1; then echo "::error::A release v$version already exists. Merge a change to raise the version."; exit 1; fi
           fi
       - run: npm ci
       - run: npm test
@@ -122,7 +128,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
+    if: inputs.release
     needs: [check, mac, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -151,5 +157,5 @@ jobs:
           fi
           prerelease=""
           [ "$major" = 0 ] && prerelease="--prerelease"
-          gh release create "$GITHUB_REF_NAME" out/* --draft $prerelease --verify-tag \
+          gh release create "v$VERSION" out/* --draft $prerelease --target "$GITHUB_SHA" \
             --title "Note Hub Desktop $VERSION" --notes-file "$notes"
