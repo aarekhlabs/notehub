@@ -8,8 +8,10 @@
 #   macOS:   MAC_CERTIFICATE (Developer ID Application .p12, base64), MAC_CERTIFICATE_PASSWORD,
 #            and for notarization APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
 #   Windows: WINDOWS_CERTIFICATE (.pfx, base64), WINDOWS_CERTIFICATE_PASSWORD
-# The Microsoft Store package is built only when the repository variables STORE_IDENTITY_NAME and STORE_PUBLISHER
-# (from Partner Center) are set. It is kept as a workflow artifact for upload to Partner Center, not added to the release.
+# The Microsoft Store package is built only when the secrets STORE_IDENTITY_NAME, STORE_PUBLISHER and
+# STORE_PUBLISHER_DISPLAY_NAME (Partner Center > Product identity) are set. They are secrets, not variables, so they stay
+# out of the public logs. The package is kept as a workflow artifact for upload to Partner Center, not added to the release.
+# The release text is docs/public/release-notes.md.
 name: Release
 
 on:
@@ -117,17 +119,26 @@ jobs:
           path: dist/*.exe
           if-no-files-found: error
       - name: Build Microsoft Store package
-        if: vars.STORE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != ''
+        id: store
         env:
-          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
-          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
-        run: npx electron-builder --win appx --x64 --publish never "-c.appx.identityName=$STORE_IDENTITY_NAME" "-c.appx.publisher=$STORE_PUBLISHER"
-      - if: vars.STORE_IDENTITY_NAME != '' && vars.STORE_PUBLISHER != ''
+          STORE_IDENTITY_NAME: ${{ secrets.STORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ secrets.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY_NAME: ${{ secrets.STORE_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          if [ -z "$STORE_IDENTITY_NAME" ] || [ -z "$STORE_PUBLISHER" ] || [ -z "$STORE_PUBLISHER_DISPLAY_NAME" ]; then
+            echo "::warning::No STORE_* secrets: the Microsoft Store package is not built."
+            exit 0
+          fi
+          npx electron-builder --win appx --x64 --publish never "-c.appx.identityName=$STORE_IDENTITY_NAME" \
+            "-c.appx.publisher=$STORE_PUBLISHER" "-c.appx.publisherDisplayName=$STORE_PUBLISHER_DISPLAY_NAME"
+          echo "built=true" >> "$GITHUB_OUTPUT"
+      - if: steps.store.outputs.built == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: store-package
           path: dist/*.msix
           if-no-files-found: error
+          retention-days: 7
 
   release:
     if: inputs.release
@@ -150,13 +161,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.check.outputs.version }}
         run: |
-          IFS=. read -r major minor _ <<< "$VERSION"
-          notes="docs/public/release-notes-$major.$minor.0.md"
-          if [ ! -f "$notes" ]; then
-            echo "::warning::No $notes: the release has placeholder notes."
-            notes="$RUNNER_TEMP/notes.md"
-            echo "Note Hub Desktop $VERSION." > "$notes"
-          fi
+          IFS=. read -r major _ <<< "$VERSION"
+          notes=docs/public/release-notes.md
           prerelease=""
           [ "$major" = 0 ] && prerelease="--prerelease"
           gh release create "v$VERSION" out/* --draft $prerelease --target "$GITHUB_SHA" \

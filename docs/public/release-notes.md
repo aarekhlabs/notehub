@@ -1,4 +1,4 @@
-# Note Hub 0.1.0
+# Note Hub Desktop beta
 
 First release. Note Hub keeps notes, tasks, links and documents in one place on your computer. Everything works offline.
 

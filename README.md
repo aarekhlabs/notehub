@@ -6,7 +6,7 @@ Notes, tasks, links, files, whiteboards, tables and wikis in one place, kept as 
 
 Published by [AarekhLabs](https://aarekhlabs.com). Website: [notehub.aarekhlabs.com](https://notehub.aarekhlabs.com).
 
-> **Beta.** Note Hub Desktop is provided as is under the MIT licence, with best-effort support and no guaranteed response times. Keep backups of your data. See the [release notes](docs/public/release-notes-0.1.0.md) for the full beta terms.
+> **Beta.** Note Hub Desktop is provided as is under the MIT licence, with best-effort support and no guaranteed response times. Keep backups of your data. See the [release notes](docs/public/release-notes.md) for the full beta terms.
 
 ## What it does
 
