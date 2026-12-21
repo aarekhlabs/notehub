@@ -4,8 +4,8 @@ contact_links:
     url: https://notehub.aarekhlabs.com/docs/
     about: The user guide and reference answer most "how do I" questions.
   - name: Private support by email
-    url: mailto:notehub.support@aarekhlabs.com
-    about: For anything you'd rather not post publicly. Support is best effort.
+    url: https://notehub.aarekhlabs.com/faq/
+    about: For anything you'd rather not post publicly, email notehub.support@aarekhlabs.com. Support is best effort.
   - name: Security problem
     url: https://github.com/aarekhlabs/notehub/security/policy
     about: Report security problems privately, as the security policy describes, not as a public issue.
