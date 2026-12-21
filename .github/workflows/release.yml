@@ -48,6 +48,8 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$RELEASE" = true ]; then
             if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Releases are made from main."; exit 1; fi
+            role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+            if [ "$role" != admin ]; then echo "::error::Only a repository admin can create a release ($GITHUB_ACTOR has $role)."; exit 1; fi
             if gh release view "v$version" >/dev/null 2>&1; then echo "::error::A release v$version already exists. Merge a change to raise the version."; exit 1; fi
           fi
       - run: npm ci
