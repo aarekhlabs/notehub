@@ -32,7 +32,7 @@ Runs `node --test` on `test/`. Tests cover the pure shared code (markdown, wiki 
 ## Package
 
 ```bash
-npm run dist:win   # on Windows: NSIS installer (x64)
+npm run dist:win   # on Windows: NSIS installer and portable zip (x64)
 npm run dist:store # on Windows: MSIX package for the Microsoft Store (x64)
 npm run dist:mac   # on a Mac: dmg for Intel and Apple silicon
 npm run pack       # unpacked app for a quick check
@@ -53,7 +53,7 @@ Uses `electron-builder` with the `build` section of `package.json` and the icon 
 GitHub Actions builds the installers that are published:
 
 1. Work through the [desktop test checklist](desktop-test-checklist.md).
-2. In GitHub, open Actions > Release > Run workflow, keep the branch `main`, tick "Create a draft release" and run it. `.github/workflows/release.yml` checks that the version on `main` has no release yet, runs the unit tests, builds the macOS disk images (Intel and Apple silicon) and the Windows installer, and creates a draft release `v<version>` with the installers, `SHA256SUMS.txt` and `docs/public/release-notes.md` as its text. Update that file before each release. Versions below 1.0 are marked as pre-releases.
+2. In GitHub, open Actions > Release > Run workflow, keep the branch `main`, tick "Create a draft release" and run it. `.github/workflows/release.yml` checks that the version on `main` has no release yet, runs the unit tests, builds the macOS disk images (Intel and Apple silicon), the Windows installer and the portable Windows zip, and creates a draft release `v<version>` with the installers, `SHA256SUMS.txt` and `docs/public/release-notes.md` as its text. Update that file before each release. Versions below 1.0 are marked as pre-releases.
 3. Download the installers from the draft, try them, then publish the release on GitHub. Publishing creates the tag.
 
 Only a repository admin can create a release: the workflow refuses a draft release for anyone else, and the "Protect release tags" rule lets only admins create, move or delete `v*` tags.
