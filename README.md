@@ -18,7 +18,7 @@ Published by [AarekhLabs](https://aarekhlabs.com). Website: [notehub.aarekhlabs.
 
 ## Download
 
-Installers for Windows (x64) and macOS (Apple silicon and Intel) are on the [releases page](https://github.com/aarekhlabs/notehub/releases). There is no automatic update yet: download each new version from there.
+On Windows, install Note Hub Desktop from the [Microsoft Store](https://apps.microsoft.com/detail/9PG67LGJKTGX), which keeps it up to date. Installers for Windows (x64) and macOS (Apple silicon and Intel) are on the [releases page](https://github.com/aarekhlabs/notehub/releases); those don't update themselves, so download each new version from there.
 
 ## Documentation
 
