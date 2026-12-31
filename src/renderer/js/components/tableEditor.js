@@ -260,7 +260,8 @@
       dirtyForm = false,
       timers = {};
     const open = new Set();
-    let grids = [];
+    let grids = [],
+      rowToFocus = null; // a row just added with + Row: the next grid that shows it scrolls to it and focuses its first cell
     const destroyGrids = () => {
       grids.forEach((grid) => grid.destroy());
       grids = [];
@@ -679,6 +680,23 @@
         host._nhTable = instance;
         grids.push(instance);
         host.addEventListener('keydown', sheetKeys);
+        instance.on('tableBuilt', () => {
+          const added = rowToFocus && rowData.find((entry) => entry._nhRef.obj === rowToFocus);
+
+          if (!added) return;
+
+          rowToFocus = null;
+          // Only the rows near the scroll position exist in the page, so scroll first.
+          instance
+            .scrollToRow(added._nhIndex, 'bottom', true)
+            .then(() => {
+              const row = instance.getRow(added._nhIndex),
+                input = row && row.getElement().querySelector('input,select,textarea');
+
+              if (input) input.focus();
+            })
+            .catch(() => {}); // the grid was redrawn before it finished scrolling
+        });
         instance.on('columnResized', (column) => {
           const match = /^field-(\d+)$/.exec(column.getField() || '');
 
@@ -733,6 +751,7 @@
       return refs;
     }
     let dataBox = null;
+    const dataTabLabel = () => NH.tr('Data \u00b7 {n}', { n: st.data.rows.length });
     function drawData() {
       if (tab !== 'data' || !dataBox || !dataBox.isConnected) return;
 
@@ -740,6 +759,9 @@
       const n = buildData();
       dataBox.replaceWith(n);
       dataBox = n;
+      const dataTab = root.querySelector('.tbl-tab[data-tab="data"]');
+
+      if (dataTab) dataTab.textContent = dataTabLabel();
     }
     // Right-click on a sheet tab: delete every value in it (the whole group or repeating group in all rows), or all rows for the first tab.
     function tabMenu(e, t) {
@@ -795,9 +817,12 @@
             if (st.data.rows.length >= T.LIM.rows)
               return ui.toast(NH.tr('A table can hold up to {rows} rows', { rows: T.LIM.rows }), true);
 
-            T.addRow(st.data);
+            rowToFocus = T.addRow(st.data);
             markData();
-            page = Math.floor((st.data.rows.length - 1) / PAGE);
+            page = Math.floor((st.data.rows.length - 1) / PAGE_SIZE());
+            // In the Nested view the new row is in the first tab; a repeating group's tab would not show it.
+            sub = '';
+            localStorage.setItem(key('sub'), sub);
             filter = '';
             sort = null;
             drawData();
@@ -2111,7 +2136,7 @@
 
       const tabs = (ext.description ? [['desc', NH.tr('Description')]] : []).concat(
         [
-          ['data', NH.tr('Data \u00b7 {n}', { n: st.data.rows.length })],
+          ['data', dataTabLabel()],
           ['fields', NH.tr('Fields \u00b7 {value}{value2}', { value: T.flatColumns(st.def.fields).length, value2: (hasComplex() ? '+' : '') })],
           ['form', NH.tr('Form')],
           ['charts', NH.tr('Charts \u00b7 {n}', { n: st.charts.length })]
@@ -2137,6 +2162,7 @@
               {
                 type: 'button',
                 class: 'tbl-tab' + (tab === k ? ' on' : ''),
+                'data-tab': k,
                 'aria-pressed': String(tab === k),
                 onclick: () => setTab(k)
               },

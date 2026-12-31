@@ -103,6 +103,41 @@ async function main() {
     await repeatButton.click();
     await page.locator('.tbl-card .tbl-row-detail .tabulator').waitFor();
     assert.ok(await page.locator('.tbl-card .tbl-row-detail').getByText('Description').count());
+
+    // + Row shows the new row at once and puts the cursor in it, in every look and view, also while a filter is on.
+    const addRow = page.locator('.tbl-bar button').first(),
+      newRowHasFocus = (count) =>
+        page.waitForFunction((expected) => {
+          const row = document.activeElement?.closest('.tbl-card .tabulator-row'),
+            input = row?.querySelector('input,select,textarea'),
+            box = row?.getBoundingClientRect(),
+            holder = row?.closest('.tabulator-tableholder').getBoundingClientRect();
+          return (
+            row?.querySelector('.tabulator-cell').textContent === String(expected) &&
+            document.activeElement === input &&
+            input.value === '' &&
+            box.bottom <= Math.min(holder.bottom, window.innerHeight) + 1 &&
+            box.top >= holder.top - 1 &&
+            document.querySelector('.tbl-tab[data-tab="data"]').textContent.endsWith(' ' + expected)
+          );
+        }, count);
+    await addRow.click();
+    await newRowHasFocus(27);
+    await page.keyboard.type('Typed at once');
+    await page.locator('.tbl-seg[aria-label="Look"] button').nth(0).click();
+    await page.locator('.tbl-filter').fill('Row 03');
+    await page.waitForFunction(() => document.querySelectorAll('.tbl-card .tabulator .tabulator-row').length === 1);
+    await addRow.click();
+    await newRowHasFocus(28);
+    assert.equal(await page.locator('.tbl-filter').inputValue(), '');
+    await page.locator('.tbl-seg[aria-label="View"] button').nth(1).click();
+    await page.locator('.tbl-sheettabs .tbl-tab').nth(1).click();
+    await addRow.click();
+    await newRowHasFocus(29);
+    await page.waitForFunction(async (itemId) => {
+      const table = await window.NH.api.tables.open(itemId, 'Tabulator regression');
+      return table.data.rows.length === 29 && table.data.rows[26].name === 'Typed at once';
+    }, id);
     assert.deepEqual(errors, []);
     console.log('Tabulator E2E passed: typed editors, paging, Notehub filter/sort, persistence, sheet navigation, row actions and repeat-row details.');
   } finally {

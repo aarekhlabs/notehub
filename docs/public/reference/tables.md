@@ -63,6 +63,7 @@ With groups or repeating groups, the Data tab has a **Nested / Unnested** switch
 ## The grid
 
 - **Columns** are rendered by the local Tabulator grid. They start at a width that suits the field type (for example 90 px for numbers, 140 px for dates, 220 px for long text). Drag the right edge of a header to change it; double-click the heading to reset. Widths are remembered for each table. Headers wrap at spaces and at `/`, so `Vendor / City` can use two lines. When the columns are wider than the page, the grid scrolls sideways with the headers staying in place.
+- **Add a row:** the add button puts a new row at the end, shows it and places the cursor in its first cell. It clears the filter and the sorting so the new row is in view.
 - **Paging:** the grid shows one page of rows at a time, with Previous, page numbers and Next, and a line such as "Page 2 of 5, rows 101 to 200 of 436". The rows per page are set in Settings > General > **Rows per page in tables** (default 100).
 - **Grid | Sheet:** Sheet adds a spreadsheet look: cell borders, a column letter row, a shaded row-number column, the selected cell outlined, and the arrow keys and Enter move between cells (Left and Right move at the edge of the text). The choice is remembered per table.
 - **Sheet tabs:** in the Nested view, each group is a tab. The tabs sit at the bottom like Excel and Google Sheets, with the open one raised.

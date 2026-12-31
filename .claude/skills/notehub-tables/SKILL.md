@@ -21,6 +21,8 @@ A table holds structured data edited in a grid, filled in with a form, and drawn
 
 Tabs (`.tbl-tabs`): Data (Tabulator grid), Form (fill and design modes), Charts (`NH.ChartBuilder`), plus Description and Graph supplied by the host. The offline Tabulator bundle owns row/column rendering and virtualization; Notehub owns its typed cell editors and stored table model. Look: **Grid** or **Sheet** (`.tbl-seg`; sheet adds cell borders, row numbers, column letters and arrow-key movement). Nested fields (groups and repeating groups) show **Unnested** (one grid) or **Nested** (a tab per group). Filter box `.tbl-filter`, app-wide sortable headings `.tbl-sort`, pages of rows (Settings > General, default 100).
 
+**+ Row** redraws the grid on the last page (first tab in the Nested view), scrolls to the new row and focuses its first control. Rows outside the viewport are not in the DOM, so scroll with Tabulator before focusing one. `e2e/tabulator.js` checks this.
+
 Field types and options live in `shared/table.js` (text, number, currency, date, datetime, checkbox, select, color, slider, group, repeat ...). To add one:
 
 1. Add the type and its checks to `shared/table.js`, with tests.
